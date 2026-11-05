@@ -33,6 +33,7 @@ proxy() {
   local action="$1" python
   python="$(project_python)"
   (cd "$ROOT" && \
+    QWEN38_REASONING_ENGINE=tensorfold \
     API_KEY="$(api_key)" \
     DSPARK_PROXY_HOST="${DSPARK_PROXY_HOST}" \
     DSPARK_PROXY_PORT="${DSPARK_PROXY_PORT}" \

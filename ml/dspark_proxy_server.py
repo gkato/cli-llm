@@ -5,6 +5,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import re
 import shlex
 import signal
 import socket
@@ -219,6 +220,28 @@ def smoke() -> dict:
         and denied.status_code == 404
     ):
         raise RuntimeError(f"DSpark proxy safety smoke failed: {result}")
+    engine = os.getenv("QWEN38_REASONING_ENGINE", "")
+    if engine:
+        from ml.qwen38_reasoning import MODELS, classify
+
+        if engine not in MODELS:
+            raise RuntimeError("Unknown Qwen38 smoke engine")
+        for thinking in (False, True):
+            completion = requests.post(
+                f"{base_url}/v1/chat/completions", headers=auth, timeout=180,
+                json={"model": MODELS[engine], "stream": False,
+                      "messages": [{"role": "user", "content": "What is 6 * 7? Reply with only 42."}],
+                      "max_tokens": 1024, "chat_template_kwargs": {"enable_thinking": thinking}},
+            )
+            try:
+                payload = completion.json()
+                valid = completion.ok and classify(payload) == "valid_final_answer"
+                valid = valid and bool(re.search(r"(?<!\d)42(?!\d)", payload["choices"][0]["message"]["content"]))
+            except (ValueError, KeyError, TypeError):
+                valid = False
+            if not valid:
+                raise RuntimeError(f"Qwen38 final-answer smoke failed (thinking={thinking}, HTTP={completion.status_code})")
+            result[f"final_answer_thinking_{int(thinking)}"] = True
     return result
 
 

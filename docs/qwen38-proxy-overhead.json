@@ -1,0 +1,67 @@
+{
+  "kind": "synthetic_proxy_only",
+  "platform": "macOS-26.3.1-arm64-arm-64bit",
+  "python": "3.12.14",
+  "results": [
+    {
+      "mode": "off",
+      "synthetic_failure_percent": 0,
+      "requests": 1000,
+      "backend_attempts": 1000,
+      "retry_count": 0,
+      "success_rate": 1.0,
+      "median_proxy_latency_ms": 0.3005210019182414,
+      "p95_proxy_latency_ms": 0.36345800617709756
+    },
+    {
+      "mode": "retry",
+      "synthetic_failure_percent": 0,
+      "requests": 1000,
+      "backend_attempts": 1000,
+      "retry_count": 0,
+      "success_rate": 1.0,
+      "median_proxy_latency_ms": 0.23766650701873004,
+      "p95_proxy_latency_ms": 0.2956670359708369
+    },
+    {
+      "mode": "off",
+      "synthetic_failure_percent": 5,
+      "requests": 1000,
+      "backend_attempts": 1000,
+      "retry_count": 0,
+      "success_rate": 0.95,
+      "median_proxy_latency_ms": 0.33191649708896875,
+      "p95_proxy_latency_ms": 0.4309999640099704
+    },
+    {
+      "mode": "retry",
+      "synthetic_failure_percent": 5,
+      "requests": 1000,
+      "backend_attempts": 1050,
+      "retry_count": 50,
+      "success_rate": 1.0,
+      "median_proxy_latency_ms": 0.25445802020840347,
+      "p95_proxy_latency_ms": 0.40254101622849703
+    },
+    {
+      "mode": "off",
+      "synthetic_failure_percent": 100,
+      "requests": 1000,
+      "backend_attempts": 1000,
+      "retry_count": 0,
+      "success_rate": 0.0,
+      "median_proxy_latency_ms": 0.3222084778826684,
+      "p95_proxy_latency_ms": 0.4005830269306898
+    },
+    {
+      "mode": "retry",
+      "synthetic_failure_percent": 100,
+      "requests": 1000,
+      "backend_attempts": 2000,
+      "retry_count": 1000,
+      "success_rate": 1.0,
+      "median_proxy_latency_ms": 0.4022920038551092,
+      "p95_proxy_latency_ms": 0.4949999856762588
+    }
+  ]
+}

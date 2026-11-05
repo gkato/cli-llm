@@ -7,9 +7,11 @@ import asyncio
 import os
 import re
 import secrets
+import json
 from collections.abc import Iterable
 
 from ml.config import get_dspark_proxy_config
+from ml.qwen38_reasoning import RecoveryFailed, RecoveryPolicy, recover_response
 
 
 # Keep this list deliberately small. In particular, do not expose vLLM's
@@ -120,18 +122,16 @@ def _bind_proxy_route_annotations(route, request_type):
     return route
 
 
-def main() -> None:
+def create_app(config=None, api_key=None, client=None):
     import httpx
-    import uvicorn
     from fastapi import FastAPI, Header, HTTPException, Request
     from fastapi.middleware.cors import CORSMiddleware
-    from fastapi.responses import JSONResponse, StreamingResponse
+    from fastapi.responses import JSONResponse, Response, StreamingResponse
     from starlette.background import BackgroundTask
 
-    args = _parse_args()
-    config = get_dspark_proxy_config()
+    config = get_dspark_proxy_config() if config is None else config
     validate_config(config)
-    api_key = os.getenv("API_KEY", "")
+    api_key = os.getenv("API_KEY", "") if api_key is None else api_key
     if not api_key:
         raise RuntimeError("API_KEY is required; the DSpark proxy fails closed")
 
@@ -141,7 +141,8 @@ def main() -> None:
     upstream_url = str(config["upstream_url"]).rstrip("/")
     health_path = str(config.get("upstream_health_path", "/v1/models"))
     inference_slots = asyncio.Semaphore(max_concurrency)
-    client = httpx.AsyncClient(timeout=httpx.Timeout(timeout))
+    client = client if client is not None else httpx.AsyncClient(timeout=httpx.Timeout(timeout))
+    recovery = RecoveryPolicy.from_env()
     app = FastAPI(
         title="ml-compute DSpark safety proxy",
         docs_url=None,
@@ -207,6 +208,7 @@ def main() -> None:
         )
 
         await inference_slots.acquire()
+        upstream = None
         try:
             upstream_request = client.build_request(
                 request.method,
@@ -216,13 +218,51 @@ def main() -> None:
                 content=body,
             )
             upstream = await client.send(upstream_request, stream=True)
+            recovery_request = recovery.handles(request.method, request_path, body)
+            if recovery_request is not None:
+                async def send_retry(retry_body):
+                    if await request.is_disconnected():
+                        raise asyncio.CancelledError()
+                    retry_headers = {key: value for key, value in headers.items()
+                                     if key.lower() not in {"content-encoding", "content-md5", "digest"}}
+                    return await client.send(client.build_request(
+                        request.method, upstream_url + request_path,
+                        params=request.query_params, headers=retry_headers,
+                        content=json.dumps(retry_body).encode("utf-8"),
+                    ), stream=True)
+
+                upstream, response_body, retry_count = await recover_response(
+                    recovery, recovery_request, upstream, send_retry,
+                )
+                # aread() decodes content-encoding; strip its original header.
+                buffered_headers = {key: value for key, value in upstream.headers.items()
+                                    if key.lower() not in _HOP_BY_HOP | {"content-encoding"}}
+                buffered_headers["X-Content-Type-Options"] = "nosniff"
+                buffered_headers["X-Qwen38-Recovery-Retries"] = str(retry_count)
+                result = Response(response_body, status_code=upstream.status_code, headers=buffered_headers)
+                await upstream.aclose()
+                inference_slots.release()
+                return result
+        except RecoveryFailed as exc:
+            if upstream is not None:
+                await upstream.aclose()
+            inference_slots.release()
+            return JSONResponse(status_code=502, content={"error": {
+                "type": "reasoning_recovery_error", "code": "qwen38_reasoning_only",
+                "message": "The model produced no final answer. Reasoning recovery failed or replay was unsafe.",
+            }}, headers={"X-Content-Type-Options": "nosniff",
+                         "X-Qwen38-Recovery-Retries": str(exc.retry_count)})
         except httpx.HTTPError as exc:
+            if upstream is not None:
+                await upstream.aclose()
             inference_slots.release()
             raise HTTPException(
                 status_code=502,
                 detail=f"DSpark backend is unavailable: {type(exc).__name__}",
             ) from exc
-        except Exception:
+        except BaseException:
+            if upstream is not None:
+                await upstream.aclose()
             inference_slots.release()
             raise
 
@@ -252,8 +292,15 @@ def main() -> None:
         methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
     )(proxy)
 
+    return app
+
+
+def main() -> None:
+    import uvicorn
+
+    args = _parse_args()
     uvicorn.run(
-        app,
+        create_app(),
         host=args.host,
         port=args.port,
         log_level="info",

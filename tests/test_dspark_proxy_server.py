@@ -1,4 +1,5 @@
 import sys
+import os
 import unittest
 from unittest.mock import Mock, patch
 
@@ -42,6 +43,35 @@ class DSparkProxyServerTests(unittest.TestCase):
         self.assertEqual(result["unauthenticated_models"], 401)
         self.assertEqual(result["denied_invocations"], 404)
         self.assertIn("Authorization", get.call_args_list[0].kwargs["headers"])
+
+    @patch.dict(os.environ, {"QWEN38_REASONING_ENGINE": "tensorfold"})
+    @patch("ml.dspark_proxy_server.get_api_key", return_value="secret")
+    @patch("ml.dspark_proxy_server.requests.post")
+    @patch("ml.dspark_proxy_server.requests.get")
+    def test_qwen_smoke_requires_final_answer_in_both_thinking_modes(self, get, post, _key):
+        from test_qwen38_reasoning import reply
+
+        get.side_effect = [Mock(ok=True, status_code=200), Mock(status_code=401)]
+        post.side_effect = [Mock(status_code=404), Mock(ok=True, json=lambda: reply("42")),
+                            Mock(ok=True, json=lambda: reply("42"))]
+        result = dspark_proxy_server.smoke()
+        self.assertTrue(result["final_answer_thinking_0"])
+        self.assertTrue(result["final_answer_thinking_1"])
+        self.assertEqual([call.kwargs["json"]["chat_template_kwargs"]["enable_thinking"]
+                          for call in post.call_args_list[1:]], [False, True])
+
+    @patch.dict(os.environ, {"QWEN38_REASONING_ENGINE": "sglang"})
+    @patch("ml.dspark_proxy_server.get_api_key", return_value="secret")
+    @patch("ml.dspark_proxy_server.requests.post")
+    @patch("ml.dspark_proxy_server.requests.get")
+    def test_qwen_smoke_rejects_usage_without_final_answer(self, get, post, _key):
+        from test_qwen38_reasoning import reply
+
+        for completion in (reply(), reply(finish="length"), reply("41"), reply("142")):
+            get.side_effect = [Mock(ok=True, status_code=200), Mock(status_code=401)]
+            post.side_effect = [Mock(status_code=404), Mock(ok=True, status_code=200, json=lambda: completion)]
+            with self.assertRaisesRegex(RuntimeError, "final-answer smoke failed"):
+                dspark_proxy_server.smoke()
 
 
 if __name__ == "__main__":

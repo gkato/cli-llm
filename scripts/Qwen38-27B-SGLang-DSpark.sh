@@ -19,6 +19,10 @@ load_profile() {
   SERVED_MODEL_NAME="$(value SERVED_MODEL_NAME qwen3.8-27b-sglang)"; SERVING_HOST="$(value SERVING_HOST 127.0.0.1)"; SERVING_PORT="$(value SERVING_PORT 8888)"
   DSPARK_PROXY_HOST="$(value DSPARK_PROXY_HOST 0.0.0.0)"; DSPARK_PROXY_PORT="$(value DSPARK_PROXY_PORT 8000)"; SPECULATIVE_MODE="$(value SPECULATIVE_MODE dspark)"
   DSPARK_EXTRA="$(value DSPARK_EXTRA '')"; export DSPARK_EXTRA
+  QWEN38_REASONING_RECOVERY="$(value QWEN38_REASONING_RECOVERY off)"
+  QWEN38_REASONING_MAX_RETRIES="$(value QWEN38_REASONING_MAX_RETRIES 1)"
+  QWEN38_REASONING_RETRY_THINKING="$(value QWEN38_REASONING_RETRY_THINKING 0)"
+  export QWEN38_REASONING_RECOVERY QWEN38_REASONING_MAX_RETRIES QWEN38_REASONING_RETRY_THINKING
 }
 project_python() { [[ -x "${PROJECT_ROOT}/venv/bin/python" ]] && printf '%s' "${PROJECT_ROOT}/venv/bin/python" || printf '%s' python3; }
 api_key() { printf '%s' "${API_KEY:-$(sed -n 's/^API_KEY=//p' "$PROJECT_ENV_FILE" 2>/dev/null | tail -1)}"; }
@@ -45,7 +49,7 @@ CPUSET=$CPUSET
 EOF
   log "Configured ${SPECULATIVE_MODE}, ${CONTEXT_LENGTH} context, ${MAX_CONCURRENT_REQUESTS} requests"
 }
-proxy() { local action="$1" py; py="$(project_python)"; (cd "$PROJECT_ROOT" && API_KEY="$(api_key)" DSPARK_PROXY_HOST="$DSPARK_PROXY_HOST" DSPARK_PROXY_PORT="$DSPARK_PROXY_PORT" DSPARK_PROXY_UPSTREAM_URL="http://127.0.0.1:$SERVING_PORT" "$py" -m ml.cli dspark-proxy "$action"); }
+proxy() { local action="$1" py; py="$(project_python)"; (cd "$PROJECT_ROOT" && QWEN38_REASONING_ENGINE=sglang API_KEY="$(api_key)" DSPARK_PROXY_HOST="$DSPARK_PROXY_HOST" DSPARK_PROXY_PORT="$DSPARK_PROXY_PORT" DSPARK_PROXY_UPSTREAM_URL="http://127.0.0.1:$SERVING_PORT" "$py" -m ml.cli dspark-proxy "$action"); }
 start() {
   configure; [[ -n "$(api_key)" ]] || die "API_KEY is missing from $PROJECT_ENV_FILE"
   if [[ "$SPECULATIVE_MODE" == dspark ]]; then (cd "$RECIPE_DIR" && exec ./start-dspark.sh)
@@ -63,7 +67,7 @@ case "${1:-help}" in
  bootstrap) bootstrap ;; configure) configure ;; check) load_profile; check_pin; [[ "$SERVING_HOST" == 127.0.0.1 ]] || die "SERVING_HOST must be loopback"; command -v docker >/dev/null || die "docker is required" ;;
  setup) bootstrap; configure; "$0" check ;; start) start_service ;;
  status) load_profile; curl -fsS --max-time 3 "http://127.0.0.1:$SERVING_PORT/v1/models" || true; proxy status ;;
- smoke) proxy smoke ;; logs) check_pin; (cd "$RECIPE_DIR" && tail -n 200 -f .sglang.log) ;;
+ smoke) load_profile; proxy smoke ;; logs) check_pin; (cd "$RECIPE_DIR" && tail -n 200 -f .sglang.log) ;;
  stop) load_profile; proxy stop || true; check_pin && (cd "$RECIPE_DIR" && ./stop.sh) ;;
  update) check_pin; git -C "$RECIPE_DIR" fetch --no-tags origin "$UPSTREAM_REVISION"; git -C "$RECIPE_DIR" checkout --detach "$UPSTREAM_REVISION" ;;
  path) printf 'recipe=%s\nprofile=%s\nupstream_revision=%s\n' "$RECIPE_DIR" "$PROFILE_FILE" "$UPSTREAM_REVISION" ;;

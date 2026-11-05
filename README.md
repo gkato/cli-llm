@@ -405,6 +405,10 @@ python3 -m ml.cli qwen38-27b-sglang start
 python3 -m ml.cli qwen38-27b-sglang smoke
 ```
 
+For premature stops with reasoning but no final answer, see
+[Qwen3.8 reasoning recovery](docs/qwen38-reasoning-recovery.md) for the opt-in
+bounded retry, streaming policy, regression matrix, benchmarks, and rollback.
+
 For a fresh machine, use `scripts/start-Qwen38-27B-SGLang-DSpark.sh --first-run`.
 The checked-in profile is
 [`config/dspark-qwen38-27b-sglang.env`](config/dspark-qwen38-27b-sglang.env).
