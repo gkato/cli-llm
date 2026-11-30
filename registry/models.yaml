@@ -1109,7 +1109,7 @@ models:
     serve_backend: glm53-flash
     external_recipe: scripts/GLM53-Flash-Dual-DSpark.sh
     upstream_repo: https://github.com/MiaAI-Lab/GLM-5.3-Flash-EXL3-2x-DGX-Sparks
-    upstream_revision: a8cc40ddef876f033e0f1b4d8f178b0fee2a5351
+    upstream_revision: fffe64fc093f65fa8f033957e16b744dc266c2ec
     upstream_license: AGPL-3.0
     model_card: https://huggingface.co/Mia-AiLab/GLM-5.3-Flash-EXL3-4bpw-TensorFold
     model_revision: 76c0b5173166d2795dd48860f45d8224817f894c
@@ -1312,3 +1312,46 @@ models:
     proxy_url: http://127.0.0.1:8000
     dedicated_host: true
     machine_profile: config/dspark-qwen38-27b-sglang.env
+
+  # Inkling 2 Mini: upstream recipe reviewed 2026-11-27; local GB10 validation pending.
+  inkling-2-mini-tensorfold-dspark:
+    hf_id: thinkingmachines/Inkling-2-Mini
+    served_model_name: Inkling-2-Mini
+    serve_backend: inkling2-mini-tensorfold
+    external_recipe: scripts/Inkling2-Mini-TensorFold-DSpark.sh
+    machine_profile: config/dspark-inkling2-mini-tensorfold.env
+    upstream_repo: https://github.com/MiaAI-Lab/Inkling-2-Mini-DGX-Spark-TensorFold
+    upstream_revision: 3b210d1fc6a6a040f99add7119c0a7d78f82468c
+    upstream_license: Apache-2.0
+    model_card: https://huggingface.co/thinkingmachines/Inkling-2-Mini
+    model_revision: 7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6
+    model_license: Apache-2.0
+    model_acceptable_use_policy: https://thinkingmachines.ai/model-acceptable-use-policy/
+    runtime: tensorfold-native
+    runtime_engine_revision: dc2ca8a1785df6ee5c8489ee7cd18e29cf7b4568
+    runtime_base_image: nvcr.io/nvidia/pytorch:26.07-py3
+    nodes: 1
+    tensor_parallel_size: 1
+    architecture: inkling2_loop
+    parameters_total_billion: 26.4
+    parameters_active_billion: 3.4
+    parameters_effective_active_billion: 5.4
+    quantization: nvfp4_mxfp8
+    native_context_len: 1048576
+    max_model_len: 262144
+    max_num_seqs: 8
+    # Device capacity, not checkpoint size; eight KV windows also need memory.
+    vram_gb: 128
+    kv_cache_dtype: fp8
+    speculative_method: dflash2
+    speculative_draft_model: incoai/Inkling-2-Mini-DFlash2
+    speculative_draft_revision: 4f9088ea66c21f2b99ed657d1941c306b03e84d2
+    speculative_draft_license: Apache-2.0
+    multimodal: true
+    inputs: [text, image]
+    raw_api_url: http://127.0.0.1:8888
+    proxy_bind: 0.0.0.0:8000
+    proxy_url: http://127.0.0.1:8000
+    default_thinking: true
+    verified_on_gb10: false
+    dedicated_host: true

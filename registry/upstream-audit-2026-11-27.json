@@ -1,0 +1,1508 @@
+{
+  "checked_on": "2026-11-27",
+  "recipes": [
+    {
+      "alias": "deepseek-v4.1-flash-1017-exl3-tensorfold-dspark",
+      "repository": "MiaAI-Lab/DeepSeek-v4.1-Flash-1017-2x-DGX-Sparks",
+      "pinned_revision": "31eea4608f8bb292a92e2f7a1db400e928620c78",
+      "latest_revision": "c7f2b85100f0a7b099c92a4e21825e30d93c9c51",
+      "status": "ahead",
+      "ahead_by": 99,
+      "commits": [
+        {
+          "sha": "84324677a9d6a9a22381458f1aba40f7b4ab02d7",
+          "message": "tools/bench.py: default to the port scripts/local.sh sets"
+        },
+        {
+          "sha": "8a9093da071f45a6139aa7152d57ca0c248b41fc",
+          "message": "prepare.sh: no bare globs in the worker's commands (zsh login shell)"
+        },
+        {
+          "sha": "9840ede96036ef4950d5cca7886e0b442bdf2e5c",
+          "message": "fix: validate worker file view before loading GPU weights"
+        },
+        {
+          "sha": "3253fdc916ec8cb156c041835b5f39ca72be0f1f",
+          "message": "Reject decode rounds absent from the pinned kernel kit"
+        },
+        {
+          "sha": "7803045b804a2ed503d47964f46c9830734bb0e2",
+          "message": "Repair the removed default checkpoint revision"
+        },
+        {
+          "sha": "9404851fbb12d7e14327124d062457ad64034e66",
+          "message": "feat: shared pool larger than the window (patch 0008, POOL)"
+        },
+        {
+          "sha": "2550cda45573a8a0ff287ec606005412014ed7c1",
+          "message": "0001: split the prefill indexer by default for chunks ending at 131,072 tokens or later"
+        },
+        {
+          "sha": "7b8e40c4e6ddde5e55c4ab6b200c54940d040a24",
+          "message": "Docs: the indexer split's long-prompt default (0001), with the measured prefill gain"
+        },
+        {
+          "sha": "0971ba592f95d2ba5832f4b7911d98cd26b83c74",
+          "message": "fix: nap the RDMA gather's proxy when idle (patch 0007)"
+        },
+        {
+          "sha": "221c917ff87b5222536c4ff50c92163c94f13504",
+          "message": "tune: default the recipe to a 500 us RDMA nap"
+        },
+        {
+          "sha": "8b6cd605b6c08814fdb9a3175b033cf96a104425",
+          "message": "rename: renumber the RDMA idle patch to 0010"
+        },
+        {
+          "sha": "a22ca693c965179923a8593ab34b72d7e065cc8b",
+          "message": "Bound idle RDMA waits and cover invalid settings"
+        },
+        {
+          "sha": "b498335730e36f62bbc3cfc42a3b1251fd60a815",
+          "message": "Keep pool and window settings consistent across both ranks"
+        },
+        {
+          "sha": "5b865feee7e9eff33ccc18cbea1d7309e2866e7d",
+          "message": "Document cache residency and agent reasoning limits"
+        },
+        {
+          "sha": "370daf0cc38f348516a98ebab38f6053858eab1f",
+          "message": "Add optional systemd user service template for both ranks (#32)"
+        },
+        {
+          "sha": "2fd7809571e4d34f46a055dabf11caed9b145988",
+          "message": "Spill v2, KV sharding, chat continuation and the parked-page budget (zig/patches/0011-0023), ported from GLM-5.3-Flash"
+        },
+        {
+          "sha": "719a6588cf63c204dad3a64f92e14320a0a415d8",
+          "message": "Credits: 0023 by Robert Wojciechowski; BadAd84's spill v2 checks and 0110 fixes (#124 there)"
+        },
+        {
+          "sha": "1da9b1cf9f64135756fe89e9d9dade3522b0ab21",
+          "message": "tools/test_rdma_settings.py: copy port.sh and memavail.sh into the test tree"
+        },
+        {
+          "sha": "d50fb806243ad0e0d9ec65bf6591b9469b237056",
+          "message": "gpu_validate.sh: refuse a SESS under /tmp only on a real run, not a dry run"
+        },
+        {
+          "sha": "5f14195a2255f7b7b049b349d8f692b37184d7c8",
+          "message": "Add EAQ v1.1 as an opt-in, with the mixed-pack loader, the BF16 widen and the plain-linear row fix (#57)"
+        },
+        {
+          "sha": "ac81e85cb953edbb1b4a8bf791b40d33d82deb51",
+          "message": "zig/patches/0027: the text before DeepSeek-V4.1's tool calls is the reply's content (#44)"
+        },
+        {
+          "sha": "550a94a792e22eb6df685e572ba7cece79544eb6",
+          "message": "zig/patches/0028: a request's own text never becomes a control token (#43, issue #21)"
+        },
+        {
+          "sha": "aa3e4d1966c1ce2b136b13fed030c3ef73f2a7b6",
+          "message": "zig/patches/0029: the Anthropic frontend accepts thinking without budget_tokens (#53)"
+        },
+        {
+          "sha": "534c96b22c9cc35f0961df759725a973eb252b06",
+          "message": "prepare.sh (ABLIT=1): the overlay's work folder gets its own writable checkpoint index"
+        },
+        {
+          "sha": "ae3a565025ddb7df4c347416df5ab7d7e4df8540",
+          "message": "Regression test for #42: the overlay rewrites a writable index (scripts/test_ablit_index_writable.sh)"
+        },
+        {
+          "sha": "ce1182927a6bf75f4214ebb59c1c0314a686dcf7",
+          "message": "README: what one stream reserves out of the pool, with a 4x500K measurement"
+        },
+        {
+          "sha": "7ed798810d3dc9aa0b45bed1ab7429c7e906d068",
+          "message": "start.sh: rotate each rank's container log (LOG_MAX_SIZE, LOG_MAX_FILE; issue #49)"
+        },
+        {
+          "sha": "9ef1344773d807360c45f2fcb0e81fdf971743b8",
+          "message": "CHANGELOG: #45's writable checkpoint index for ABLIT=1, by Robert Wojciechowski (issue #42)"
+        },
+        {
+          "sha": "27741e176a9e5b98c10c9c7d012fd3e4fcdc19b6",
+          "message": "README: /health's prefill rate reads 0 during a long prompt pass (#18, #34)"
+        },
+        {
+          "sha": "9f29bf8bec7c2bd7b1f92f3ccebe53f89df4a713",
+          "message": "zig/patches/0030: the Anthropic frontend accepts any clear_thinking context edit"
+        },
+        {
+          "sha": "f10c4359f2fd6df33c82427ea0dbbe1bdafcc23e",
+          "message": "zig/patches/0031: the Anthropic frontend accepts a system turn anywhere in messages"
+        },
+        {
+          "sha": "6f05d60a1d9676ffbdc176dabc2cac671bd1fe59",
+          "message": "zig/patches/0032: a streaming reply pings while the engine reads a long prompt"
+        },
+        {
+          "sha": "74df4bd7bc0f6df7103cc6741ec18be042c68d83",
+          "message": "zig/patches/0030, 0031: tests for the clear_thinking and mid-conversation system changes"
+        },
+        {
+          "sha": "fd1015b2f2ad8e7ebbc7b8d74a44ab0c452279ec",
+          "message": "fix(zig): cap the dsv41 CUDA graph cache (patch 0033, GRAPH_CAP; issue #69)"
+        },
+        {
+          "sha": "d8e5b28da6ebcf539035be564a4a94d087b2f480",
+          "message": "start.sh: compare the ranks' Engram folders before a stop (issue #61)"
+        },
+        {
+          "sha": "ae89385cc75f1fc55c31dba7fc34368d8ae4f087",
+          "message": "stop.sh exits 1 when a Spark's containers cannot be listed; the prepared marker covers the template, HF_CACHE and the NFS settings and never reads as ready when it cannot be computed"
+        },
+        {
+          "sha": "5dbef81d60d2ba9cc84712ea2b9f449606625b74",
+          "message": "tools/validate.py: a check passes only on a real completion"
+        },
+        {
+          "sha": "146a01c73ff5a4f5a7a7227b1ac929393d1c0225",
+          "message": "zig/patches/0034: rank 0 opens its follower's port before its weights load (TF_DS_CONNECT_S)"
+        },
+        {
+          "sha": "9dfbc119cc2e57354a2d26cd50192114a6235f8a",
+          "message": "zig/patches/0035, 0036: aligned index views; cached prompt tokens in /metrics and /health, max_model_len in /v1/models (#58)"
+        },
+        {
+          "sha": "b478ccc071ed0bfd60da64d27d9b0262f239cf3d",
+          "message": "Move the engine pin to fbbc971 and rebase the patch series onto it"
+        },
+        {
+          "sha": "f0456ead968dd4a4d77795e5e56502d492fdaae2",
+          "message": "zig/patches/0037: a prompt read a chunk at a time, other requests admitted between its chunks (PREFILL_YIELD, off by default)"
+        },
+        {
+          "sha": "ed61639c65484b955d259c3a791281627e2fe07d",
+          "message": "zig/patches/0038: read a finished reply ahead while the client runs its tools (STEP_AHEAD)"
+        },
+        {
+          "sha": "1c78eb94a80c322f8fc588a3962b65a487c1afeb",
+          "message": "tests: the settings tests that run start.sh's ENGINE_ENV block name PREFILL_YIELD and STEP_AHEAD"
+        },
+        {
+          "sha": "46fa657cbe3d76dae89c9520b5c043846908d4da",
+          "message": "tests: scripts/test_scripts.py sandboxes use their own container name and no memory watchdog"
+        },
+        {
+          "sha": "4114e2f1360e7a1ca3a7f24346ed30ad598fff41",
+          "message": "PREFILL_YIELD measured on the pair: a short request sent 8 s into a 70K-token cold prompt took 26.7 s off, 0.98 s on, same replies"
+        },
+        {
+          "sha": "3880131c27798da973f6cb849260565ace3b08ba",
+          "message": "stop.sh exits 1 when a Spark's containers cannot be listed; the prepared marker covers the template, HF_CACHE and the NFS settings and never reads as ready when it cannot be computed"
+        },
+        {
+          "sha": "7f513393f24da63ce8a3595b52b63249a1e3354e",
+          "message": "tools/validate.py: a check passes only on a real completion"
+        },
+        {
+          "sha": "1e473f83bce08a8697a76a7fae4b7240f0e179ef",
+          "message": "CHANGELOG: the three behaviour changes the fbbc971 pin brings with every switch off"
+        },
+        {
+          "sha": "1153a7be30228657b6fe860c3c84945d5c2f2377",
+          "message": "zig/patches/0035: rank 0 opens its follower's port before its weights load (TF_DS_CONNECT_S)"
+        },
+        {
+          "sha": "8f7c73c9c55f0f288c799fa406c6e1bab4f0d11a",
+          "message": "zig/patches/0036: prompt tokens restored from kept states in /metrics and /health, max_model_len in /v1/models (#58)"
+        },
+        {
+          "sha": "f1b096f55b7173af85fd7c54ede90c83429968fb",
+          "message": "tests: scripts/test_scripts.py sandboxes use their own container name and no memory watchdog"
+        },
+        {
+          "sha": "e3da67f7ec57b3cde092b284c55b0f27978e7ae9",
+          "message": "tools/prefill_yield_check.py: a short request that arrives during a long cold prompt (timing and the long reply's token sha)"
+        },
+        {
+          "sha": "549f473d4a5fd2ba39dc6eb666255a18bece098e",
+          "message": "zig/patches/0035: Engram LEAD failure paths end the pair instead of hanging it"
+        },
+        {
+          "sha": "4550f876734807d6b874b3c38d45a54ec89f2276",
+          "message": "Merge pin-fbbc971: the engine pin moves to fbbc971 (PR #77 by eleata) with the triage fixes on top"
+        },
+        {
+          "sha": "71bd64e2031f6b43194761b416456781dce1de26",
+          "message": "Merge PR #79 (Engram LEAD failure paths, hecisaza) and the rest of PR #77 (eleata's CHANGELOG commit)"
+        },
+        {
+          "sha": "26e558ac5a4c65363bb9111155611ea96b0baa68",
+          "message": "zig/patches/0038: the prompt pass's index views start on a 16-byte boundary, carried onto the fbbc971 pin; CREDITS names every author of merged work"
+        },
+        {
+          "sha": "0e7d421eb4797d98dc781dad764b8f86d34118ae",
+          "message": "README and credits: new decode and prefill numbers, a front page of 246 lines, credits audited"
+        },
+        {
+          "sha": "06a01d17a98fab11f262e1bd5773c2eb691904fe",
+          "message": "zig/patches/0046: GET and DELETE request bodies are drained, so a kept connection cannot hand one request's bytes to the next"
+        },
+        {
+          "sha": "b581310393a4139e38306f47f2d2e3869460ecda",
+          "message": "tools/claims: a check of zig/patches/0046 on a running server, by Hector Isaza"
+        },
+        {
+          "sha": "d38f6245be005d12d4c2d3a10f3dad0e38424b74",
+          "message": "credits: Christopher A. Williamson's 0046 and Hector Isaza's check; the check exits 2 when the server is down"
+        },
+        {
+          "sha": "306134aa00651a044b2884054b8b09c6f5197013",
+          "message": "Merge pull request #96 from MiaAI-Lab/server-get-delete-body-discard"
+        },
+        {
+          "sha": "ea0cad9e67927cb024f8ade537661e13f0bee300",
+          "message": "docs: zig/patches/0046 has run on a pair"
+        },
+        {
+          "sha": "f424dfe3b14ac9f02fe12f5777c852dba967a79a",
+          "message": "Merge pull request #98 from MiaAI-Lab/docs-0046-on-a-pair"
+        },
+        {
+          "sha": "caff57fefeebe101bf5f10f36cca4bd5e0964496",
+          "message": "start.sh: the Engram pre-flight lists through symlinks, as the engine does (#61)"
+        },
+        {
+          "sha": "4fac59e55745522abefdeab8451bb601fb8e3b8f",
+          "message": "zig/patches/0042: with KV_SHARD=1 a prompt pass runs in pieces, so TF_FILL_* works with KV sharding and a short prompt cuts in"
+        },
+        {
+          "sha": "36d3d9195826ade5c8fbe73c40905fb30e30ca42",
+          "message": "zig/patches/0040: a restore or a resume the pool has no room for waits for room instead of a prefill from 0"
+        },
+        {
+          "sha": "30545626d437c323e9dcdada14fcf29f8688b182",
+          "message": "zig/patches/0041: the run loop services parked work between two pieces of a prompt pass"
+        },
+        {
+          "sha": "b29743ef6d60ad5dc42890a68a6de92aea0c2cbb",
+          "message": "zig/patches/0043: a resumed prompt pass skips the pictures its kept state already holds (#90)"
+        },
+        {
+          "sha": "3b6bc44f2c0aef09d553f29ec17ddd4a946debbf",
+          "message": "zig/patches/0045: a prompt cuts in by the tokens it computes, and with pictures its kept state holds"
+        },
+        {
+          "sha": "fd6c0aad1cb107c66995d52bbae832f21a630363",
+          "message": "zig/patches/0045: the cut-in bound stays hard: a cut-in whose kept state is gone as its pass opens waits"
+        },
+        {
+          "sha": "35ff783465adee415898e20fb9d9ed0d70b396b6",
+          "message": "docs: one TF_FILL_* row for 0042 and 0045, with the units of each (#88); 0045's row in zig/patches/README.md"
+        },
+        {
+          "sha": "965a7a748097ecd6e48375b0d9d6ff4338a3264d",
+          "message": "zig/patches/0047: an assistant turn's reasoning field reaches the chat template, as vLLM reads it"
+        },
+        {
+          "sha": "6d8a7158fee05f6dda43ecb152a7c727e063dff4",
+          "message": "zig/patches/0048: DeepSeek-V4.1 DSML tool calls stream as they decode"
+        },
+        {
+          "sha": "aa5467ff735fa71674b3b6d28e65fa040f980c76",
+          "message": "zig/patches/0049: a stream's first drafts after its prompt take the head's depth"
+        },
+        {
+          "sha": "43bc9187725f36ef7f4978f978c7f7d3115a8b00",
+          "message": "zig/patches/0050: TF_DS_T25_DRAFT_CAL calibrates each stream's draft survival"
+        },
+        {
+          "sha": "21fa92ee816e4530a1b961ef09e69b7700120544",
+          "message": "zig/patches/0051: TF_DS_PROMPT_WINDOW_ROWS and TF_DS_PROMPT_GEMM_ROWS"
+        },
+        {
+          "sha": "7ea24145ab3d82c07b906d9d238d15cf3c875a6b",
+          "message": "zig/patches/0056: each picture is prepared in a scratch arena, only its payload stays in the request's"
+        },
+        {
+          "sha": "a290899c6c85aed75b648331d37cdc0434fab7c6",
+          "message": "zig/patches/0049: --drop-reasoning-history renders assistant turns without their reasoning_content"
+        },
+        {
+          "sha": "40f12f2c14af8f3232cd025bba069f5a949b3282",
+          "message": "zig/patches/0057 (was #116's 0049): renumbered after the 0049-0051 series; DROP_REASONING_HISTORY in docs/configuration.md and the CHANGELOG, credit to marknx"
+        },
+        {
+          "sha": "48d14d23f732d84cf12712c4c0102b5372eff625",
+          "message": "zig/patches/0058: /v1/responses accepts include reasoning.encrypted_content and ignores it (#99)"
+        },
+        {
+          "sha": "8f19f56ac12eaa538a430cfbbc98aa93e3710e7d",
+          "message": "zig/patches/0059: the lane thread makes its CUDA context current as it starts (#102)"
+        },
+        {
+          "sha": "4a69fe825cc68dd7778a23965725718f40425ea3",
+          "message": "start.sh: warn when GRAPHS=1 and the pool is not a multiple of 4096 (#65, #63)"
+        },
+        {
+          "sha": "2e8a8e68a1476a8dbbb2848951aca9141e40b30c",
+          "message": "docs: NCCL_* pass-through and the #50 fallback; host sysctls and large copies against memguard (#117); measure drafts on natural prompts (#92)"
+        },
+        {
+          "sha": "31457d05f8917301bbf609c3d12c7f364af8a4a6",
+          "message": "CHANGELOG: credit marknx for 0056 and Dick Lai for 0043 and 0045"
+        },
+        {
+          "sha": "36f2dcd07c8c270d112c35174a0135ec1458a68c",
+          "message": "zig/patches/0064: a tool-call block too short to hold the DSML block it opens with is read as no DSML block"
+        },
+        {
+          "sha": "7ca3d95f42373bdc93fa1b175bbd1b8d79d4ae26",
+          "message": "zig/patches/0065: a DSML value that holds its block's closer keeps its call; TENSORFOLD_TOOL_STREAM streams calls live (default) or held"
+        },
+        {
+          "sha": "3bb06ccb6054064d133e4c0879f96a5a89e9ca5f",
+          "message": "Merge pull request #122 from hecisaza/parser-short-dsml-payload"
+        },
+        {
+          "sha": "4217bdb1900c3bec9ab1397212757fd26b86c473",
+          "message": "zig/patches/0065: a call read past a closer in a value completes only when the whole reply's parse takes it; review fixes"
+        },
+        {
+          "sha": "981ad5f076ae3b7b24bfcc0a68e9425ab62a0ac5",
+          "message": "Merge pull request #126 from hecisaza/dsml-value-closer-stream"
+        },
+        {
+          "sha": "d72add8337607f0f349b31a8475731fe9ea2a5fc",
+          "message": "zig/patches/0066: the rank cache is read ahead of the weight loader (TF_DS_LOAD_PREFETCH), ported from the 4-Spark recipe's 0046 by shalk3"
+        },
+        {
+          "sha": "ad522b7f8165b4ae13c1de76f823f9df0dfe00c0",
+          "message": "zig/patches/0067: a reply made only of DSML closing tags, with tools offered, is flagged (tool_parse_warning), ported from the 4-Spark recipe's 0043 by SvangenStudios"
+        },
+        {
+          "sha": "d7a5e778cfd6d3307eb04e6aebe4098f17b53932",
+          "message": "zig/patches/0068: TF_DS_RDMA_CPUS pins the RDMA proxy thread to a CPU, ported from the 4-Spark recipe"
+        },
+        {
+          "sha": "a685d0d48b2c62209dac7dfa83728c828a366055",
+          "message": "zig/patches/0066: the read-ahead test stops its threads on every exit path"
+        },
+        {
+          "sha": "3ca1e08860b6d4b9a7f093b8489a6d72d74f409e",
+          "message": "Merge branch 'orphan-closer-diagnostic' into rdma-proxy-cpus"
+        },
+        {
+          "sha": "efa86ecc01ebc64bb0b25c8f440d04e47f853636",
+          "message": "Merge branch 'load-prefetch' into orphan-closer-diagnostic"
+        },
+        {
+          "sha": "9aede9e5d2fc6e7c0eeb8f0d87a635a3c0b98aa3",
+          "message": "zig/patches/0068: the CPU 1023 check accepts either outcome"
+        },
+        {
+          "sha": "39ae45a468c6a054fd600008561af2b32fdb10bf",
+          "message": "Merge pull request #127 from hecisaza/load-prefetch"
+        },
+        {
+          "sha": "3f598c92d26b8a1946bfd10d429077a7cccd138e",
+          "message": "Merge pull request #128 from hecisaza/orphan-closer-diagnostic"
+        },
+        {
+          "sha": "c7f2b85100f0a7b099c92a4e21825e30d93c9c51",
+          "message": "Merge pull request #129 from hecisaza/rdma-proxy-cpus"
+        }
+      ],
+      "files": [
+        ".github/ISSUE_TEMPLATE/1_bug.md",
+        ".gitignore",
+        "CHANGELOG.md",
+        "CREDITS.md",
+        "NOTICE",
+        "README.md",
+        "docs/FORK-DEPLOY.md",
+        "docs/PORT-RECIPE.md",
+        "docs/abliterated.md",
+        "docs/configuration.md",
+        "docs/how-it-works.md",
+        "docs/measurements.md",
+        "docs/memory-and-safety.md",
+        "docs/requirements.md",
+        "docs/spill-and-kv-sharding.md",
+        "docs/systemd.md",
+        "docs/zig-engine.md",
+        "scripts/config.sh",
+        "scripts/local.sh.example",
+        "scripts/memavail.sh",
+        "scripts/nodes.sh",
+        "scripts/port-patches.sh",
+        "scripts/port.sh",
+        "scripts/port_test.sh",
+        "scripts/prepare.sh",
+        "scripts/test_ablit_index_writable.sh",
+        "scripts/test_checkpoint_pin.py",
+        "scripts/test_mixed_pack_patch.py",
+        "scripts/test_round_rows.py",
+        "scripts/test_scripts.py",
+        "scripts/test_systemd_unit.py",
+        "scripts/test_worker_files.py",
+        "scripts/test_worker_rank_cache.py",
+        "scripts/zig_flags.py",
+        "start.sh",
+        "stop.sh",
+        "systemd/dsv41-tensorfold.service",
+        "tools/PORT-VALIDATION.md",
+        "tools/bench.py",
+        "tools/checklib.py",
+        "tools/claims/0046-server-get-delete-body-discard.sh",
+        "tools/exact.py",
+        "tools/fake_server.py",
+        "tools/gpu_validate.sh",
+        "tools/kv_shard_check_e2e.py",
+        "tools/pair_check.py",
+        "tools/prefill_yield_check.py",
+        "tools/prefix_fanout.py",
+        "tools/resume_bench.py",
+        "tools/selftest.py",
+        "tools/spill_check.py",
+        "tools/test_bench_config.py",
+        "tools/test_checklib_credentials.py",
+        "tools/test_pool_settings.py",
+        "tools/test_rdma_settings.py",
+        "tools/test_validate.py",
+        "tools/validate.py",
+        "zig/Dockerfile",
+        "zig/patches-inputs/0001-mixed-pack-rank-cache.patch",
+        "zig/patches-inputs/0002-widen-bf16.patch",
+        "zig/patches/0001-c7-indexer-split.patch",
+        "zig/patches/0002-c3-engram-lanes.patch",
+        "zig/patches/0004-call-gate.patch",
+        "zig/patches/0005-prefill-interleave.patch",
+        "zig/patches/0006-image-prompt-cache.patch",
+        "zig/patches/0008-pool-window.patch",
+        "zig/patches/0010-rdma-idle-nap.patch",
+        "zig/patches/0011-cuda-budget-parked-pages.patch",
+        "zig/patches/0012-dsv41-base-fixes.patch",
+        "zig/patches/0013-core-spill-store.patch",
+        "zig/patches/0014-core-cache-tier.patch",
+        "zig/patches/0015-dsv41-kv-shard-attn.patch",
+        "zig/patches/0016-dsv41-spill-blocks.patch",
+        "zig/patches/0017-dsv41-kit-row-split.patch",
+        "zig/patches/0018-dsv41-kv-shard-lanes.patch",
+        "zig/patches/0019-dsv41-spill-kv-shard.patch",
+        "zig/patches/0020-dsv41-pair-broken.patch",
+        "zig/patches/0021-dsv41-spill-pictures.patch",
+        "zig/patches/0022-dsv41-kv-shard-ring.patch",
+        "zig/patches/0023-server-prepare-memory.patch",
+        "zig/patches/0024-mixed-pack.patch",
+        "zig/patches/0025-widen-bf16.patch",
+        "zig/patches/0026-plain-rows.patch",
+        "zig/patches/0027-tool-call-prose.patch",
+        "zig/patches/0028-plain-request-text.patch",
+        "zig/patches/0029-anthropic-budget-default.patch",
+        "zig/patches/0030-anthropic-context-management-lenient.patch",
+        "zig/patches/0031-anthropic-system-anywhere.patch",
+        "zig/patches/0032-stream-keepalive-ping.patch",
+        "zig/patches/0033-graph-cap.patch",
+        "zig/patches/0034-rebase-followups.patch",
+        "zig/patches/0035-engram-lead-failure-paths.patch",
+        "zig/patches/0036-metrics-cached-prompt-tokens.patch",
+        "zig/patches/0037-rendezvous-ports-early.patch",
+        "zig/patches/0038-aligned-index-views.patch",
+        "zig/patches/0040-restore-room.patch",
+        "zig/patches/0041-service-between-pieces.patch",
+        "zig/patches/0042-kv-shard-pieces.patch",
+        "zig/patches/0043-picture-resume-skip.patch",
+        "zig/patches/0045-cut-in-tail.patch",
+        "zig/patches/0046-server-get-delete-body-discard.patch",
+        "zig/patches/0047-replayed-reasoning.patch",
+        "zig/patches/0048-stream-tool-calls.patch",
+        "zig/patches/0049-first-draft-depth.patch",
+        "zig/patches/0050-draft-calibration.patch",
+        "zig/patches/0051-prompt-rows.patch",
+        "zig/patches/0056-server-picture-prepare-scratch.patch",
+        "zig/patches/0057-drop-reasoning-history.patch",
+        "zig/patches/0058-responses-include-encrypted.patch",
+        "zig/patches/0059-lane-thread-binds-context.patch",
+        "zig/patches/0064-dsml-opener-short-payload.patch",
+        "zig/patches/0065-dsml-value-holds-closer.patch",
+        "zig/patches/0066-load-prefetch.patch",
+        "zig/patches/0067-orphan-dsml-closer-diagnostic.patch",
+        "zig/patches/0068-rdma-proxy-cpus.patch",
+        "zig/patches/README.md"
+      ],
+      "action": "retain_pins_pending_runtime_migration_and_gpu_validation"
+    },
+    {
+      "alias": "qwen3.8-flash-next-nvfp4-dspark",
+      "repository": "MiaAI-Lab/Qwen3.8-Flash-Next-Dual-DGX-Sparks",
+      "pinned_revision": "f87d586e269df171089a879ee33a5356c0570e70",
+      "latest_revision": "cd839d0b62f6c737178a0c2037733420e0524ebf",
+      "status": "gh: No common ancestor between f87d586e269df171089a879ee33a5356c0570e70 and cd839d0b62f6c737178a0c2037733420e0524ebf. (HTTP 404)",
+      "ahead_by": null,
+      "commits": [],
+      "files": [],
+      "action": "retain_legacy_sglang_pin_history_rewritten"
+    },
+    {
+      "alias": "qwen3.8-flash-next-nvfp4-vllm-dspark",
+      "repository": "MiaAI-Lab/Qwen3.8-Flash-Next-Dual-DGX-Sparks",
+      "pinned_revision": "0b62e126703cd05c1bda3926e7d602f21193147c",
+      "latest_revision": "cd839d0b62f6c737178a0c2037733420e0524ebf",
+      "status": "ahead",
+      "ahead_by": 21,
+      "commits": [
+        {
+          "sha": "d2ae28a9bedd6f063ee230d616bb320bd54a8f50",
+          "message": "fix: worker launch hygiene (exit status + no script left on the worker); document chat-template kwargs (#29)"
+        },
+        {
+          "sha": "3f99abc27a00e9e8319e80c3bcc7197ab09a7da8",
+          "message": "chore: reduced-vocabulary MTP drafting as the default (+8.4% mean, independently re-measured) (#58)"
+        },
+        {
+          "sha": "f1a2ec9177078ef28beb82ea56b6380f177753f6",
+          "message": "docs: name the checkpoint this recipe actually serves, and fail usefully when fp8dense's source is missing (#59)"
+        },
+        {
+          "sha": "5000b488ef8b64b60444ee65c59843b535518d57",
+          "message": "fix: normalise refs/main whitespace so hand-staged caches resolve offline (fixes #36) (#60)"
+        },
+        {
+          "sha": "d2f54b78c0d2f9d74ac61aa56200e3c40fac3f22",
+          "message": "feat: release the checkpoint's page cache before launch, without root (#35) (#61)"
+        },
+        {
+          "sha": "0d1b1686669e04e2954ee696cd7b09b20fcc563b",
+          "message": "Enable per-request cached-token usage reporting"
+        },
+        {
+          "sha": "d1d35f84fed5d1c590b0ecdba2b9642c23938f51",
+          "message": "feat: block-drop backport, index share, determinism knobs for TP2"
+        },
+        {
+          "sha": "b850a5e8dffe51f336ea87acf44966e0908d60eb",
+          "message": "docs: 2026-09-25 dual A/B results; ship block drop and index share on"
+        },
+        {
+          "sha": "28d0ea095e3e87b1ee937ac5769ba151eb8be143",
+          "message": "docs: report turn TTFT as medians of 3 sessions"
+        },
+        {
+          "sha": "50afcd233d574049df103eddc7df8a9bddd750bf",
+          "message": "fix: ship GPU_MEMORY_UTILIZATION=0.80 (0.835 left <1 GiB per node under load)"
+        },
+        {
+          "sha": "cb0edd8bb021ca7a0b850c90fe015b396ff80f58",
+          "message": "feat: vLLM 0.30 lane (start-v030.sh) with the draft vocab ported"
+        },
+        {
+          "sha": "8d59a56a0392ed2db6de0e598352a02362c16855",
+          "message": "feat: FP8 KV on the vLLM 0.30 lane (backport vllm#55557)"
+        },
+        {
+          "sha": "34e74007d74458fd2dcdfe28c79b153280888aa2",
+          "message": "perf: disable v0.30's auto breakable CUDA graphs on the lane (decode noise \u00b115% -> \u00b12%, +4% at 8 streams)"
+        },
+        {
+          "sha": "19402955b28c8a288430e4aa68de52abf2130247",
+          "message": "perf: default the v0.30 lane to BF16 KV (faster decode; FP8 stays opt-in)"
+        },
+        {
+          "sha": "d23790b440d9a0977951ebbe3883ba44b89814da",
+          "message": "docs: v0.30 lane update (breakable graphs off, BF16 default, opt-in FP8 KV)"
+        },
+        {
+          "sha": "2c86a1d05f93c8d3a68146a321d417ffa4ca5039",
+          "message": "docs: add v0.30 lane sparkDash numbers"
+        },
+        {
+          "sha": "288369d5ad570e9cddda58d391cca9b478bef789",
+          "message": "feat: language-extended draft vocabs (es zh ja de pt fr ru), measured on TP=2"
+        },
+        {
+          "sha": "56bd329141db37e2866bea8a62b4ad9cb9e1d93d",
+          "message": "docs: complete the dual A/B \u2014 ru +67%, ja +55%, zh +35%, es +19%"
+        },
+        {
+          "sha": "3d6aaccc2321f19eb58959b34ce9fa8212a38b42",
+          "message": "docs: PT and FR dual arms close the seven-language table"
+        },
+        {
+          "sha": "e9bf5537b9c05504ccce5676c47a1fef66e71ec3",
+          "message": "docs: quote control-normalized deltas; German raw +3% was a slow boot"
+        },
+        {
+          "sha": "cd839d0b62f6c737178a0c2037733420e0524ebf",
+          "message": "docs: German re-measured ABBA \u2014 +31..+36%, not +3% or +17%"
+        }
+      ],
+      "files": [
+        ".env.sample",
+        ".github/ISSUE_TEMPLATE/1_bug.md",
+        ".gitignore",
+        "CHANGELOG.md",
+        "README.md",
+        "bench/sweep.py",
+        "docs/bench/rerun-20260916.md",
+        "docs/cache-reporting.md",
+        "files/build_draft_vocab_extend.py",
+        "files/draft_vocab_de_en_code_65k.txt",
+        "files/draft_vocab_en_code_47k.txt",
+        "files/draft_vocab_es_en_code_65k.txt",
+        "files/draft_vocab_fr_en_code_65k.txt",
+        "files/draft_vocab_ja_en_code_65k.txt",
+        "files/draft_vocab_pt_en_code_65k.txt",
+        "files/draft_vocab_ru_en_code_65k.txt",
+        "files/draft_vocab_zh_en_code_65k.txt",
+        "files/evict_page_cache.py",
+        "files/fp8dense/build.sh",
+        "files/nfs-share.sh",
+        "files/patch_block_drop.py",
+        "files/patch_determinism.py",
+        "files/patch_mtp_draft_vocab_v030.py",
+        "files/patch_qsa_fp8_kv_v030.py",
+        "start-v030.sh",
+        "start.sh",
+        "tests/test_block_drop_overlay.py",
+        "tests/test_determinism_patch.py",
+        "tests/test_draft_vocab_v030.py",
+        "tests/test_prompt_token_details.py",
+        "tests/test_qsa_fp8_kv_v030.py",
+        "tp1/start.sh",
+        "verify-weights.py"
+      ],
+      "action": "retain_pins_pending_runtime_migration_and_gpu_validation"
+    },
+    {
+      "alias": "glm-5.3-flash-exl3-tensorfold-dspark",
+      "repository": "MiaAI-Lab/GLM-5.3-Flash-EXL3-2x-DGX-Sparks-TensorFold",
+      "pinned_revision": "3fd60dfc836fab0f1ed0fd4f0afaf2a1d62b2aab",
+      "latest_revision": "3906ac664bab3f2410ce03d8d941544a80da81a0",
+      "status": "ahead",
+      "ahead_by": 41,
+      "commits": [
+        {
+          "sha": "3c2e87f055ce673354088287c810f4e10126512f",
+          "message": "docs: /no_think in prompt text does not disable thinking"
+        },
+        {
+          "sha": "36df86e8289259b0425fd24e7804163ad42e465e",
+          "message": "A chat's pictures keep their size past the 8th: the picture budget is MAX_IMAGES x IMAGE_TOKENS"
+        },
+        {
+          "sha": "0a010a6b4d76cb6740cedd9d3338c67af986d021",
+          "message": "prepare.sh: warn when the NVIDIA CDI device cannot be confirmed on a rank (#150)"
+        },
+        {
+          "sha": "81a3df5b709fa6e74e3d9c1b3c7aed803bb0e945",
+          "message": "CREDITS: finish the four patch credits that ended at \"by\" and move them into the Patches section"
+        },
+        {
+          "sha": "71ceba2ba5334623dee8e1e178a1d7cd371176d9",
+          "message": "README: static link addresses (issue #196), the NVIDIA CDI spec (issue #150), and why ABLIT=1 keeps stock DFlash2 (issue #83)"
+        },
+        {
+          "sha": "61bc6cf180bdb96ca18ea3d562fbfd3a0dea3c07",
+          "message": "CHANGELOG: pull requests #207 and #193, the README notes, the completed credits"
+        },
+        {
+          "sha": "b0435796b017eb6a9f58a63db564626b49eefc72",
+          "message": "Merge pull request #215 from MiaAI-Lab/triage/main-docs-config"
+        },
+        {
+          "sha": "204a2d6140f3082445b2d5223d0ed9b43ee96a51",
+          "message": "patches: 0109-responses-tool-image, image parts in a Responses function_call_output (backport 69d0ca9)"
+        },
+        {
+          "sha": "d354004325c20b5c017f5cfcdb35fb1a9699ee8f",
+          "message": "tools/test_responses_tool_image.py: a function_call_output's image parts (patch 0109, issue #162)"
+        },
+        {
+          "sha": "39bc482fa7dabf742c3ead240d6a7296415799e7",
+          "message": "Patch 0110: an iPhone MPO JPEG is read from its first frame (issue #201)"
+        },
+        {
+          "sha": "227eb10f4447234769b1f5b757a4b15c1cc4d9ed",
+          "message": "Patch 0111: a streamed reply sends SSE keep-alive comments while it waits, on every streaming route (issue #106)"
+        },
+        {
+          "sha": "6b768fa4267e011008ba52eef4f2192cd982de65",
+          "message": "Patch 0112: a streamed Anthropic head carries the prompt's token count"
+        },
+        {
+          "sha": "7d2566da8bf9dd0289a5802511fc71d2a30bee30",
+          "message": "Patch 0113: GET and DELETE request bodies read before the response"
+        },
+        {
+          "sha": "0250184efdd1f3b47ab7ca96cfa7f03a470863e1",
+          "message": "Patch 0114: a tool call after a quoted <tool_call> tag is a call again"
+        },
+        {
+          "sha": "fde19904c45fc334d7e34eebf8c56f6c6f1206f4",
+          "message": "Patch 0114: a word the tags enclose with space is prose, not a call without arguments"
+        },
+        {
+          "sha": "305225aebc689f899cd05e14a86eedace794532b",
+          "message": "Patch 0114: number the tool-tag-mention patch (#134) after the patches already ported (0112 -> 0114)"
+        },
+        {
+          "sha": "ae21d752d1a0755f66ce3e6bb13862e09b9deb5d",
+          "message": "Patch 0115: a call to a tool the request did not offer stays text, and is now reported"
+        },
+        {
+          "sha": "65169c514ab7377c110bd1620ecebb7255f99915",
+          "message": "Patch 0116: a quoted added token stays text (`<think>`, `<tool_call>`, `<|user|>` in a request)"
+        },
+        {
+          "sha": "6fd8e5b706d372ce42a282835c92d9a74eb1de68",
+          "message": "Patch 0117: GLM's reply markup is read at its marker tokens"
+        },
+        {
+          "sha": "1a24d84e15a6aa0082706be66a97e8a59e7bba71",
+          "message": "Patch 0118: a broken GLM engine shows in /health and /metrics, with an opt-in process exit (TF_GLM_EXIT_ON_BROKEN)"
+        },
+        {
+          "sha": "008732fab572278f81f1c33a5eaf6722c9eff150",
+          "message": "Patch 0119: a conversation keeps its id across a rewind or a resume from disk (TF_GLM_KEEP_PER_CHAT counts it once)"
+        },
+        {
+          "sha": "f66942657949bb2ea33a701ded47f6fbeb851b76",
+          "message": "Patch 0120: a kept state a second conversation goes on from is a shared prefix, so the third conversation on a system prompt still resumes it (issue #121)"
+        },
+        {
+          "sha": "bdeecd5442bb9a17066c670291eae9cfecd5a691",
+          "message": "CREDITS: credit lines for patches 0109-0118 (their authors), and the old dangling credit block once, in the Patches section"
+        },
+        {
+          "sha": "447c4cde00a2fdaad20d184aef44f7cf66d2b7cd",
+          "message": "README, CHANGELOG: rows and entries for patches 0109, 0110, 0112, 0114, 0115 and the new checks; the 64 KiB bound of 0113"
+        },
+        {
+          "sha": "813dafb92065267ff97c1d8c0a2bbf4f056ee9cb",
+          "message": "Patch 0121: kept reasoning restored in one pass over the conversation"
+        },
+        {
+          "sha": "c388ee5189de3184c764f78e933e8544b23e58b1",
+          "message": "Patch 0122: the start-up budget counts the pages parked on the per-CPU free lists (issue #148)"
+        },
+        {
+          "sha": "fb49918f39493375b1a3a92e8569c408f94ab85c",
+          "message": "pin the published v0.6.0-7e5bd69b1266 image (121 patches)"
+        },
+        {
+          "sha": "89c0cbba591dbdac45ce4d892c56481410a557ec",
+          "message": "Merge pull request #216 from MiaAI-Lab/triage/patch-ports"
+        },
+        {
+          "sha": "ed72319c56d7598deebeec74139775535689dfdb",
+          "message": "Fix NVMe Spill Tier infinite reloading liveloop on NoRoom in GlmScheduler (patches/0088)"
+        },
+        {
+          "sha": "b04c173b331cc0f32bde83c474927d8d79bdfc98",
+          "message": "Patch 0088: a request that read nothing for its stored prompt (no room yet) is looked for again; test the case with a read handle"
+        },
+        {
+          "sha": "9c89161825af938b197a7cfb2c49f061daf577f1",
+          "message": "Patch 0128: spill tier in blocks shared by later turns, written when kept (net diff of PR #124)"
+        },
+        {
+          "sha": "cfffc86c5e6d52f8a6f55bd70afe6dca139ead19",
+          "message": "README: the memory that does not come back on a long multi-agent session, and TF_GLM_KEPT_BYTES_GIB as the lever (issue #197)"
+        },
+        {
+          "sha": "536dc5af2f13fde454d2465352bddf1e35f34169",
+          "message": "Merge pull request #218 from MiaAI-Lab/triage/docs-197"
+        },
+        {
+          "sha": "bce0895c7a93d6865db6c19ce6c83f20cccb7b55",
+          "message": "Patch 0129: KV sharding, each conversation's latent cache once on its owner Spark (net diff of PR #152)"
+        },
+        {
+          "sha": "5eb29ec4de93b13181efe057a546759bd57d1c07",
+          "message": "Merge main (#218) into the patch ports"
+        },
+        {
+          "sha": "741b21140ee30735670675925f059ac1c93ad279",
+          "message": "CHANGELOG: the held request's stored-prompt read (PR #210 by nanashi66)"
+        },
+        {
+          "sha": "d429ac2fcd0f281ecc4e00cf29a05f6ca988118d",
+          "message": "CREDITS: the held request's mark in 0088 is nanashi66's (PR #210)"
+        },
+        {
+          "sha": "4624c213d8b22ffbc1336785ca4855a9a3a453ab",
+          "message": "pin the published v0.6.0-789e8f3bdfa2 image (123 patches)"
+        },
+        {
+          "sha": "bf5f94523a8251029cedae86bf61f8ce37fac218",
+          "message": "Merge pull request #219 from MiaAI-Lab/triage/patch-ports-2"
+        },
+        {
+          "sha": "346f54e7bb6e6e20270fbf58d0ecc3c2e6881bce",
+          "message": "Revise README to highlight new recipe availability"
+        },
+        {
+          "sha": "3906ac664bab3f2410ce03d8d941544a80da81a0",
+          "message": "Merge pull request #247 from MiaAI-Lab/MiaAI-Lab-patch-1"
+        }
+      ],
+      "files": [
+        "CHANGELOG.md",
+        "CREDITS.md",
+        "NOTICE",
+        "README.md",
+        "patches/0088-glm-spill-tier.patch",
+        "patches/0109-responses-tool-image.patch",
+        "patches/0110-vision-mpo-first-frame.patch",
+        "patches/0111-server-sse-keepalive.patch",
+        "patches/0112-anthropic-stream-head-usage.patch",
+        "patches/0113-http-get-delete-body-discard.patch",
+        "patches/0114-glm-tool-tag-mention.patch",
+        "patches/0115-glm-unoffered-tool-call.patch",
+        "patches/0116-glm-literal-added-tokens.patch",
+        "patches/0117-glm-reply-marker-ids.patch",
+        "patches/0118-glm-broken-health-exit.patch",
+        "patches/0119-glm-chat-continued.patch",
+        "patches/0120-glm-fork-point-shared.patch",
+        "patches/0121-glm-kept-reasoning-linear.patch",
+        "patches/0122-cuda-budget-parked-pages.patch",
+        "patches/0128-glm-spill-blocks.patch",
+        "patches/0129-glm-kv-shard.patch",
+        "scripts/config.sh",
+        "scripts/nodes.sh",
+        "scripts/prepare.sh",
+        "start.sh",
+        "tools/chat_continued_check.py",
+        "tools/fork_point_check.py",
+        "tools/kept_reasoning_check.py",
+        "tools/kept_state_check.py",
+        "tools/kv_shard_check.py",
+        "tools/kv_shard_mutants.sh",
+        "tools/literal_tokens_check.py",
+        "tools/parked_pages_check.py",
+        "tools/picture_budget_check.py",
+        "tools/picture_turns.py",
+        "tools/reply_ids_check.py",
+        "tools/spill_blocks_check.py",
+        "tools/spill_blocks_mutants.sh",
+        "tools/test_anthropic_stream_head.py",
+        "tools/test_broken_health_exit.py",
+        "tools/test_get_bodies.py",
+        "tools/test_mpo_first_frame.py",
+        "tools/test_queued_cancellation.py",
+        "tools/test_responses_tool_image.py",
+        "tools/test_sse_keepalive.py",
+        "tools/test_think_tag_mention.py",
+        "tools/test_unoffered_tool_call.py"
+      ],
+      "action": "retain_pins_pending_runtime_migration_and_gpu_validation"
+    },
+    {
+      "alias": "glm-5.3-flash-nvfp4-dspark",
+      "repository": "MiaAI-Lab/GLM-5.3-Flash-EXL3-2x-DGX-Sparks",
+      "pinned_revision": "a8cc40ddef876f033e0f1b4d8f178b0fee2a5351",
+      "latest_revision": "fffe64fc093f65fa8f033957e16b744dc266c2ec",
+      "status": "ahead",
+      "ahead_by": 1,
+      "commits": [
+        {
+          "sha": "fffe64fc093f65fa8f033957e16b744dc266c2ec",
+          "message": "README: big notice \u2014 new better recipe at GLM-5.3-Flash-DGX-Sparks-1104 (#322)"
+        }
+      ],
+      "files": [
+        "README.md"
+      ],
+      "action": "applied_readme_only_recipe_update",
+      "applied_revision": "fffe64fc093f65fa8f033957e16b744dc266c2ec"
+    },
+    {
+      "alias": "deepseek-v4-flash-0731-dspark-one",
+      "repository": "MiaAI-Lab/DeepSeek-v4-Flash-One-DGX-Spark",
+      "pinned_revision": "fdcd538fbf95fb15b2d6850db9613d22b2c889b8",
+      "latest_revision": "fdcd538fbf95fb15b2d6850db9613d22b2c889b8",
+      "status": "identical",
+      "ahead_by": 0,
+      "commits": [],
+      "files": [],
+      "action": "unchanged"
+    },
+    {
+      "alias": "qwen3.8-27b-mlx-tensorfold-dspark",
+      "repository": "MiaAI-Lab/Qwen3.8-27B-DGX-Spark-TensorFold",
+      "pinned_revision": "c11ff138871cf43d12898d79dbfa4dc952d17ca4",
+      "latest_revision": "c11ff138871cf43d12898d79dbfa4dc952d17ca4",
+      "status": "identical",
+      "ahead_by": 0,
+      "commits": [],
+      "files": [],
+      "action": "unchanged"
+    },
+    {
+      "alias": "qwen3.8-27b-nvfp4-sglang-dspark",
+      "repository": "MiaAI-Lab/Qwen3.8-27B-SGLang-DGX-Spark",
+      "pinned_revision": "9fb18edf8cfb3364e8aa89258e6d5ab1fe1fd11a",
+      "latest_revision": "9fb18edf8cfb3364e8aa89258e6d5ab1fe1fd11a",
+      "status": "identical",
+      "ahead_by": 0,
+      "commits": [],
+      "files": [],
+      "action": "unchanged"
+    },
+    {
+      "alias": "deepseek-v4-flash-0731-dspark",
+      "repository": "MiaAI-Lab/DeepSeek-v4-Flash-DSpark-2x-DGX-Spark",
+      "pinned_revision": null,
+      "latest_revision": "a8b4636710068fd30edb98e1365d567086cc208e",
+      "status": "moving_branch_no_local_baseline",
+      "action": "record_only"
+    }
+  ],
+  "models": [
+    {
+      "alias": "qwen2.5-3b",
+      "hf_id": "Qwen/Qwen2.5-3B-Instruct",
+      "pinned_revision": null,
+      "latest_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "last_modified": "2024-09-25T12:33:00.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen2.5-7b",
+      "hf_id": "Qwen/Qwen2.5-7B-Instruct",
+      "pinned_revision": null,
+      "latest_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "last_modified": "2025-01-12T02:10:10.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen2.5-14b",
+      "hf_id": "Qwen/Qwen2.5-14B-Instruct",
+      "pinned_revision": null,
+      "latest_revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+      "last_modified": "2024-09-25T12:33:04.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3-14b-q8",
+      "hf_id": "Qwen/Qwen3-14B-FP8",
+      "pinned_revision": null,
+      "latest_revision": "9a283b4a5efbc09ce247e0ae5b02b744739e525a",
+      "last_modified": "2025-07-26T03:46:09.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Qwen/Qwen3-14B-FP8",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3-14b-awq",
+      "hf_id": "Qwen/Qwen3-14B-AWQ",
+      "pinned_revision": null,
+      "latest_revision": "31c69efc29464b6bb0aee1398b5a7b50a99340c3",
+      "last_modified": "2025-05-21T06:21:57.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Qwen/Qwen3-14B-AWQ",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "unlimited-ocr",
+      "hf_id": "baidu/Unlimited-OCR",
+      "pinned_revision": null,
+      "latest_revision": "8249d20b2822a7d8a4c22c8d8c9069b5ac36bda3",
+      "last_modified": "2026-10-14T06:17:59.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/baidu/Unlimited-OCR",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "pp-ocrv6-medium-det",
+      "hf_id": "PaddlePaddle/PP-OCRv6_medium_det_safetensors",
+      "pinned_revision": null,
+      "latest_revision": "4236c2b61741a259c091fd879dcc4edc339e916c",
+      "last_modified": "2026-06-12T03:10:52.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_medium_det_safetensors",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3-8b-awq-yarn",
+      "hf_id": "Qwen/Qwen3-8B-AWQ",
+      "pinned_revision": null,
+      "latest_revision": "4da05a8edb55c6046cce958586c33b61da07bb79",
+      "last_modified": "2025-05-21T06:09:42.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Qwen/Qwen3-8B-AWQ",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "gemma2-9b",
+      "hf_id": "google/gemma-2-9b-it",
+      "pinned_revision": null,
+      "latest_revision": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
+      "last_modified": "2024-08-27T19:41:49.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/google/gemma-2-9b-it",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "gemma3-4b",
+      "hf_id": "google/gemma-3-4b-it",
+      "pinned_revision": null,
+      "latest_revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "last_modified": "2025-03-21T20:20:53.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/google/gemma-3-4b-it",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "gemma3-12b",
+      "hf_id": "google/gemma-3-12b-it",
+      "pinned_revision": null,
+      "latest_revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+      "last_modified": "2025-03-21T20:28:56.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/google/gemma-3-12b-it",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "llama-3.1-8b",
+      "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "pinned_revision": null,
+      "latest_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "last_modified": "2024-09-25T17:00:57.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "llama-3.1-8b-awq",
+      "hf_id": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+      "pinned_revision": null,
+      "latest_revision": "db1f81ad4b8c7e39777509fac66c652eb0a52f91",
+      "last_modified": "2024-08-07T07:29:21.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "mistral-7b",
+      "hf_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "pinned_revision": null,
+      "latest_revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "last_modified": "2025-12-03T12:13:48.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3.5-9b-awq",
+      "hf_id": "cyankiwi/Qwen3.5-9B-AWQ-4bit",
+      "pinned_revision": null,
+      "latest_revision": "e4d2d39cede8c5d1716d824cd843e2889c648083",
+      "last_modified": "2026-10-19T16:40:01.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/cyankiwi/Qwen3.5-9B-AWQ-4bit",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3.5-4b-fp8",
+      "hf_id": "Qwen/Qwen3.5-4B-Instruct-FP8",
+      "pinned_revision": null,
+      "status": "unavailable",
+      "error": "HTTP Error 401: Unauthorized",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.5-4B-Instruct-FP8",
+      "comparison": "unverified"
+    },
+    {
+      "alias": "qwen3.5-4b-fp8-long",
+      "hf_id": "Qwen/Qwen3.5-4B",
+      "pinned_revision": null,
+      "latest_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "last_modified": "2026-03-02T00:52:52.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.5-4B",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3.5-4b-cms-v3-ft",
+      "hf_id": "Qwen/Qwen3.5-4B",
+      "pinned_revision": null,
+      "latest_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "last_modified": "2026-03-02T00:52:52.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.5-4B",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3.5-9b-fp8",
+      "hf_id": "Qwen/Qwen3.5-9B",
+      "pinned_revision": null,
+      "latest_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "last_modified": "2026-03-02T00:51:43.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3.5-9b-v14-ft",
+      "hf_id": "Qwen/Qwen3.5-9B",
+      "pinned_revision": null,
+      "latest_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "last_modified": "2026-03-02T00:51:43.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3.5-9b-fp8-long",
+      "hf_id": "Qwen/Qwen3.5-9B",
+      "pinned_revision": null,
+      "latest_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "last_modified": "2026-03-02T00:51:43.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3.5-27b",
+      "hf_id": "Qwen/Qwen3.5-27B",
+      "pinned_revision": null,
+      "latest_revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+      "last_modified": "2026-11-20T06:46:35.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.5-27B",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3.5-27b-as-fp8",
+      "hf_id": "Qwen/Qwen3.5-27B",
+      "pinned_revision": null,
+      "latest_revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+      "last_modified": "2026-11-20T06:46:35.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.5-27B",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3.5-27b-fp8",
+      "hf_id": "Qwen/Qwen3.5-27B-FP8",
+      "pinned_revision": null,
+      "latest_revision": "97f5941bf617e31c5e237364a8602ce3f03a551a",
+      "last_modified": "2026-04-24T02:38:46.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.5-27B-FP8",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3.5-27b-fp8-long",
+      "hf_id": "Qwen/Qwen3.5-27B-FP8",
+      "pinned_revision": null,
+      "latest_revision": "97f5941bf617e31c5e237364a8602ce3f03a551a",
+      "last_modified": "2026-04-24T02:38:46.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.5-27B-FP8",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3.6-27b",
+      "hf_id": "Qwen/Qwen3.6-27B",
+      "pinned_revision": null,
+      "latest_revision": "1cda14dd71a3f47115850eb790f416f165da1cb5",
+      "last_modified": "2026-11-20T06:46:39.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3.6-27b-fp8",
+      "hf_id": "Qwen/Qwen3.6-27B-FP8",
+      "pinned_revision": null,
+      "latest_revision": "a56219b8202864dc6d3e565be5ff1eea01f54cb4",
+      "last_modified": "2026-11-07T04:41:28.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.6-27B-FP8",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3.6-27b-fp8-long",
+      "hf_id": "Qwen/Qwen3.6-27B-FP8",
+      "pinned_revision": null,
+      "latest_revision": "a56219b8202864dc6d3e565be5ff1eea01f54cb4",
+      "last_modified": "2026-11-07T04:41:28.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.6-27B-FP8",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3.6-27b-nvfp4",
+      "hf_id": "nvidia/Qwen3.6-27B-NVFP4",
+      "pinned_revision": null,
+      "latest_revision": "0893e1606ff3d5f97a441f405d5fc541a6bdf404",
+      "last_modified": "2026-06-30T14:40:07.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/nvidia/Qwen3.6-27B-NVFP4",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3.6-27b-nvfp4-coserve",
+      "hf_id": "nvidia/Qwen3.6-27B-NVFP4",
+      "pinned_revision": null,
+      "latest_revision": "0893e1606ff3d5f97a441f405d5fc541a6bdf404",
+      "last_modified": "2026-06-30T14:40:07.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/nvidia/Qwen3.6-27B-NVFP4",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3.8-27b-nvfp4",
+      "hf_id": "unsloth/Qwen3.8-27B-NVFP4",
+      "pinned_revision": null,
+      "latest_revision": "f0b7c9e722f5565102fff8481c99e4d86ae099c7",
+      "last_modified": "2026-09-08T23:09:24.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/unsloth/Qwen3.8-27B-NVFP4",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3.8-27b-nvfp4-coserve",
+      "hf_id": "unsloth/Qwen3.8-27B-NVFP4",
+      "pinned_revision": null,
+      "latest_revision": "f0b7c9e722f5565102fff8481c99e4d86ae099c7",
+      "last_modified": "2026-09-08T23:09:24.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/unsloth/Qwen3.8-27B-NVFP4",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3.5-4b",
+      "hf_id": "Qwen/Qwen3.5-4B-Instruct",
+      "pinned_revision": null,
+      "status": "unavailable",
+      "error": "HTTP Error 401: Unauthorized",
+      "source_url": "https://huggingface.co/Qwen/Qwen3.5-4B-Instruct",
+      "comparison": "unverified"
+    },
+    {
+      "alias": "qwen3.5-4b-awq",
+      "hf_id": "QuantTrio/Qwen3.5-4B-AWQ",
+      "pinned_revision": null,
+      "latest_revision": "32c292e3a73afe1138518180b1b6d2868c980ee2",
+      "last_modified": "2026-03-04T02:20:01.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/QuantTrio/Qwen3.5-4B-AWQ",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3-8b-awq",
+      "hf_id": "Qwen/Qwen3-8B-AWQ",
+      "pinned_revision": null,
+      "latest_revision": "4da05a8edb55c6046cce958586c33b61da07bb79",
+      "last_modified": "2025-05-21T06:09:42.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Qwen/Qwen3-8B-AWQ",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "gemma4-31b-awq",
+      "hf_id": "cyankiwi/gemma-4-31B-it-AWQ-4bit",
+      "pinned_revision": null,
+      "latest_revision": "a6b1af08a2dec2a803fd31641540d6a6d6cb09a9",
+      "last_modified": "2026-10-19T16:42:38.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/cyankiwi/gemma-4-31B-it-AWQ-4bit",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "gemma4-31b-it-nvfp4",
+      "hf_id": "nvidia/Gemma-4-31B-IT-NVFP4",
+      "pinned_revision": null,
+      "latest_revision": "4135a98a9b728a548947683219633b25682223ac",
+      "last_modified": "2026-07-13T22:33:54.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/nvidia/Gemma-4-31B-IT-NVFP4",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "gemma4-12b-it-fp8",
+      "hf_id": "google/gemma-4-12B-it",
+      "pinned_revision": null,
+      "latest_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+      "last_modified": "2026-10-30T15:47:58.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/google/gemma-4-12B-it",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "gemma4-12b-it",
+      "hf_id": "google/gemma-4-12B-it",
+      "pinned_revision": null,
+      "latest_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+      "last_modified": "2026-10-30T15:47:58.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/google/gemma-4-12B-it",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "gemma4-12b-it-ft",
+      "hf_id": "google/gemma-4-12B-it",
+      "pinned_revision": null,
+      "latest_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+      "last_modified": "2026-10-30T15:47:58.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/google/gemma-4-12B-it",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "gemma4-31b-it-fp8",
+      "hf_id": "google/gemma-4-31B-it",
+      "pinned_revision": null,
+      "latest_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+      "last_modified": "2026-07-20T16:42:18.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/google/gemma-4-31B-it",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "gemma4-31b-it-fp8-ft",
+      "hf_id": "google/gemma-4-31B-it",
+      "pinned_revision": null,
+      "latest_revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+      "last_modified": "2026-07-20T16:42:18.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/google/gemma-4-31B-it",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "gemma4-31b-awq-v14ft",
+      "hf_id": "cyankiwi/gemma-4-31B-it-AWQ-4bit",
+      "pinned_revision": null,
+      "latest_revision": "a6b1af08a2dec2a803fd31641540d6a6d6cb09a9",
+      "last_modified": "2026-10-19T16:42:38.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/cyankiwi/gemma-4-31B-it-AWQ-4bit",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "gemma4-26b-awq",
+      "hf_id": "cyankiwi/gemma-4-26B-A4B-it-AWQ-4bit",
+      "pinned_revision": null,
+      "latest_revision": "5c5db8a7aeabb70b27923ef56536aa5343ecbb5b",
+      "last_modified": "2026-10-19T16:15:03.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/cyankiwi/gemma-4-26B-A4B-it-AWQ-4bit",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "qwen3.5-27b-awq",
+      "hf_id": "QuantTrio/Qwen3.5-27B-AWQ",
+      "pinned_revision": null,
+      "latest_revision": "56f41874389615226dcd849ded92261a0286ff59",
+      "last_modified": "2026-03-02T03:43:10.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/QuantTrio/Qwen3.5-27B-AWQ",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    },
+    {
+      "alias": "deepseek-v4-flash-0731-dspark",
+      "hf_id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+      "pinned_revision": "9e165c30e2704aec5d9d593cce3eebd58bbef1cb",
+      "latest_revision": "7872f01b1d1fe23eabc4c98b48bffcef5a386062",
+      "last_modified": "2026-08-01T03:07:41.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731",
+      "comparison": "new_repository_revision_available_weights_not_compared"
+    },
+    {
+      "alias": "deepseek-v4.1-flash-1017-exl3-tensorfold-dspark",
+      "hf_id": "Mia-AiLab/DeepSeek-V4.1-Flash-1017-EXL3-EAQ-v1-2.9-bpw",
+      "pinned_revision": "45ee5d0fd106c94a3d77f721e09cbb2f50e5a16b",
+      "latest_revision": "45ee5d0fd106c94a3d77f721e09cbb2f50e5a16b",
+      "last_modified": "2026-10-20T11:26:58.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1017-EXL3-EAQ-v1-2.9-bpw",
+      "comparison": "unchanged"
+    },
+    {
+      "alias": "qwen3.8-flash-next-nvfp4-dspark",
+      "hf_id": "RadixArk/Qwen3.8-Flash-Next-NVFP4",
+      "pinned_revision": "7b719225242aacd3dbd3f9407468c2ee9a9d2594",
+      "latest_revision": "7b719225242aacd3dbd3f9407468c2ee9a9d2594",
+      "last_modified": "2026-08-26T12:28:41.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/RadixArk/Qwen3.8-Flash-Next-NVFP4",
+      "comparison": "unchanged"
+    },
+    {
+      "alias": "qwen3.8-flash-next-nvfp4-vllm-dspark",
+      "hf_id": "nvidia/Qwen3.8-Flash-Next-NVFP4",
+      "pinned_revision": "fc694b54fb0174e0913e6adf86691ef85a4ead47",
+      "latest_revision": "fc694b54fb0174e0913e6adf86691ef85a4ead47",
+      "last_modified": "2026-09-05T23:36:02.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-NVFP4",
+      "comparison": "unchanged"
+    },
+    {
+      "alias": "glm-5.3-flash-exl3-tensorfold-dspark",
+      "hf_id": "Mia-AiLab/GLM-5.3-Flash-EXL3-4bpw-TensorFold",
+      "pinned_revision": "078455ffe6472f9a52fbc1139f58b9db2881b25c",
+      "latest_revision": "76c0b5173166d2795dd48860f45d8224817f894c",
+      "last_modified": "2026-10-03T21:36:30.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Mia-AiLab/GLM-5.3-Flash-EXL3-4bpw-TensorFold",
+      "comparison": "new_repository_revision_available_weights_not_compared"
+    },
+    {
+      "alias": "glm-5.3-flash-nvfp4-dspark",
+      "hf_id": "Mia-AiLab/GLM-5.3-Flash-EXL3-4bpw-TensorFold",
+      "pinned_revision": "76c0b5173166d2795dd48860f45d8224817f894c",
+      "latest_revision": "76c0b5173166d2795dd48860f45d8224817f894c",
+      "last_modified": "2026-10-03T21:36:30.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Mia-AiLab/GLM-5.3-Flash-EXL3-4bpw-TensorFold",
+      "comparison": "unchanged"
+    },
+    {
+      "alias": "deepseek-v4-flash-0731-dspark-one",
+      "hf_id": "0xSero/deepseek-v4-flash-0731-spark",
+      "pinned_revision": "22f28d32b9b29b4352eaa380ff8c2c170b2847ab",
+      "latest_revision": "ce5ff0f1efb2e184aafc759d281bfae47d3a359c",
+      "last_modified": "2026-08-21T21:51:19.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/0xSero/deepseek-v4-flash-0731-spark",
+      "comparison": "new_repository_revision_available_weights_not_compared"
+    },
+    {
+      "alias": "qwen3.8-27b-mlx-tensorfold-dspark",
+      "hf_id": "Vontra/Qwen3.8-27B-MLX-4bit",
+      "pinned_revision": "22d8d538154e0e5b6f8dcb1fcc74a60a0798104c",
+      "latest_revision": "22d8d538154e0e5b6f8dcb1fcc74a60a0798104c",
+      "last_modified": "2026-10-01T19:25:49.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/Vontra/Qwen3.8-27B-MLX-4bit",
+      "comparison": "unchanged"
+    },
+    {
+      "alias": "qwen3.8-27b-nvfp4-sglang-dspark",
+      "hf_id": "RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead",
+      "pinned_revision": null,
+      "latest_revision": "009632fef96dd349150baa780c984e62e70e91fe",
+      "last_modified": "2026-08-24T17:49:52.000Z",
+      "status": "checked",
+      "source_url": "https://huggingface.co/RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead",
+      "comparison": "current_revision_recorded_no_pinned_baseline"
+    }
+  ],
+  "scope": "54 pre-existing models.yaml entries and all 9 MiaAI recipe integrations; no GPU runtime or weight downloads performed.",
+  "additions": [
+    {
+      "alias": "inkling-2-mini-tensorfold-dspark",
+      "repository": "MiaAI-Lab/Inkling-2-Mini-DGX-Spark-TensorFold",
+      "revision": "3b210d1fc6a6a040f99add7119c0a7d78f82468c",
+      "model": "thinkingmachines/Inkling-2-Mini",
+      "model_revision": "7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6",
+      "draft": "incoai/Inkling-2-Mini-DFlash2",
+      "draft_revision": "4f9088ea66c21f2b99ed657d1941c306b03e84d2",
+      "hardware_validation": "pending"
+    }
+  ]
+}

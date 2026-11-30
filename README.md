@@ -23,12 +23,84 @@ API; lightweight vision detectors use a small task-specific `/v1` API:
 | **DSpark One** | MiaAI SparkInfer/EXL3 on one dedicated GB10 | DeepSeek V4 Flash 0731 | `dspark-one <action>` |
 | **Qwen3.8 27B TensorFold** | MiaAI TensorFold v0.6.0 on one GB10 | Qwen3.8 27B MLX 4-bit + DFlash2 | `qwen38-27b-tensorfold <action>` |
 | **Qwen3.8 27B SGLang** | MiaAI SGLang/DSpark on one GB10 | Qwen3.8 27B NVFP4 | `qwen38-27b-sglang <action>` |
+| **Inkling 2 Mini TensorFold** | MiaAI TensorFold on one GB10 | Inkling 2 Mini NVFP4/MXFP8 + DFlash2 | `inkling2-mini-tensorfold <action>` |
 
 An optional streaming router exposes several resident services through one
 public port, selects the backend from the request's `model` field, and can
 serialize inference across them.
 
 Plus a LoRA fine-tuning path that runs on the same box (aarch64-native, no Unsloth).
+
+
+## Model and recipe review — 2026-11-27
+
+The [upstream audit](registry/upstream-audit-2026-11-27.json) records the original
+pins and current GitHub/Hugging Face revisions. All 54 existing entries in
+`registry/models.yaml` were checked: 52 returned metadata; the two
+`Qwen/Qwen3.5-4B-Instruct` / `-FP8` entries returned HTTP 401 (availability is
+unverified, not proof that the models were removed). Entries without a revision
+have no historical baseline, so their current SHA is recorded without claiming
+a weight update.
+
+| Existing recipe | Upstream result | Action |
+| --- | --- | --- |
+| DeepSeek V4.1 Flash 1017 TensorFold | 99 commits ahead, including memory/cache, tool parsing, loading and RDMA changes | Recorded for migration; existing build/model pins retained |
+| GLM-5.3 Flash TensorFold | 41 commits ahead, including streaming, tool parsing and KV/cache changes | Recorded for migration; image and recipe must be upgraded together |
+| Qwen3.8 Flash Next vLLM | 21 commits ahead, including a v0.30 launcher and draft-vocabulary options | Recorded for migration; retained tested launch profile |
+| Legacy Qwen3.8 Flash Next SGLang | Current upstream has no common ancestor with its pin | Retained legacy pin; do not substitute current vLLM scripts into this adapter |
+| GLM-5.3 Flash vLLM/EXL3 | One README-only commit | Recipe pin updated to `fffe64fc`; model and image unchanged |
+| DeepSeek V4 Flash single Spark | Same recipe revision | No recipe update |
+| Qwen3.8 27B TensorFold and SGLang | Same recipe revisions | No recipe update |
+
+GLM's new README points to the separate
+[GLM-5.3-Flash-DGX-Sparks-1104 recipe](https://github.com/MiaAI-Lab/GLM-5.3-Flash-DGX-Sparks-1104).
+It is a migration candidate, not an interchangeable update to the old vLLM image.
+The moving-branch DeepSeek V4 Flash dual-Spark source was also checked; its head
+was `a8b4636710068fd30edb98e1365d567086cc208e`. No local upstream checkout was
+available to determine whether that running recipe needs an update.
+
+Three pinned model entries have newer repository revisions: DeepSeek V4 Flash
+0731, its single-Spark `0xSero` checkpoint, and the GLM Flash TensorFold EXL3
+checkpoint. These are metadata revision differences; weights and runtime
+compatibility have not been requalified. Their existing pins are preserved.
+
+### Inkling 2 Mini on one DGX Spark
+
+Alias: `inkling-2-mini-tensorfold-dspark`. Uses the
+[MiaAI-Lab recipe](https://github.com/MiaAI-Lab/Inkling-2-Mini-DGX-Spark-TensorFold)
+at `3b210d1f` (patches 0001–0030), the official
+[Thinking Machines checkpoint](https://huggingface.co/thinkingmachines/Inkling-2-Mini)
+at `7a67ae23`, and DFlash2 at `4f9088ea`. The model has 26.4B total / 3.4B
+active parameters, text/image input, and mixed NVFP4/MXFP8 weights. Its looped
+layers produce 5.4B effective active parameters per token.
+
+The profile configures 262,144 tokens and eight engine slots on a 128 GB GB10,
+FP8 KV, DFlash2 and vision. The model's native limit is 1,048,576 tokens; that is
+not the default serving allocation. The shared proxy still admits four concurrent
+requests. Allow approximately 40 GB for the image and 20 GB for the checkpoint,
+plus 1 GB for the draft. The upstream memory admission check remains enabled.
+
+```bash
+# On the DGX Spark, with API_KEY set in .env.local:
+python3 -m ml.cli inkling2-mini-tensorfold setup
+python3 -m ml.cli inkling2-mini-tensorfold start
+python3 -m ml.cli inkling2-mini-tensorfold smoke
+python3 -m ml.cli inkling2-mini-tensorfold stop
+```
+
+`setup` fetches the pinned recipe, builds the engine and downloads/checks the
+weights; it does not start serving. The raw listener is fixed at `127.0.0.1:8888`;
+clients use the authenticated proxy at port 8000 with model `Inkling-2-Mini`.
+Use the dedicated lifecycle instead of generic `serve` or `models pull` so the
+recipe's tokenizer, vision files, drafter and SHA-256 checks are included.
+Configuration is in `config/dspark-inkling2-mini-tensorfold.env`; exported
+`INKLING_TF_*` values override it. `update` synchronizes to the committed pin,
+not a moving branch. Tracked upstream modifications prevent synchronization.
+
+This integration has offline lifecycle tests, but has not been built or run on
+the user's Spark. No throughput claims are made for this deployment. The
+upstream build pins its engine, recipe and model sources, but its NVIDIA base
+image uses a release tag rather than an OCI digest.
 
 ## What It Is
 
@@ -576,7 +648,7 @@ The GLM path serves
 [`Mia-AiLab/GLM-5.3-Flash-EXL3-4bpw-TensorFold`](https://huggingface.co/Mia-AiLab/GLM-5.3-Flash-EXL3-4bpw-TensorFold),
 a roughly 164 GiB EXL3 quantization of the multimodal 320B/18B-active MoE.
 The lifecycle wraps [MiaAI-Lab's EXL3 dual-DGX-Spark recipe](https://github.com/MiaAI-Lab/GLM-5.3-Flash-EXL3-2x-DGX-Sparks)
-at pinned revision `a8cc40ddef876f033e0f1b4d8f178b0fee2a5351`, and pins the
+at pinned revision `fffe64fc093f65fa8f033957e16b744dc266c2ec`, and pins the
 target snapshot `76c0b5173166d2795dd48860f45d8224817f894c`.
 
 This replaces the previous NVFP4/Ray profile. It removes Ray and its object

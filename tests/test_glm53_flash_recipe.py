@@ -133,7 +133,7 @@ class GLM53FlashRecipeTests(unittest.TestCase):
         self.assertTrue(model["verified_on_gb10"])
         self.assertEqual(
             model["upstream_revision"],
-            "a8cc40ddef876f033e0f1b4d8f178b0fee2a5351",
+            "fffe64fc093f65fa8f033957e16b744dc266c2ec",
         )
         self.assertEqual(
             model["model_revision"],
@@ -187,7 +187,7 @@ class GLM53FlashRecipeTests(unittest.TestCase):
         script = SCRIPT.read_text(encoding="utf-8")
 
         self.assertIn(
-            'UPSTREAM_REVISION_DEFAULT="a8cc40ddef876f033e0f1b4d8f178b0fee2a5351"',
+            'UPSTREAM_REVISION_DEFAULT="fffe64fc093f65fa8f033957e16b744dc266c2ec"',
             script,
         )
         self.assertIn(

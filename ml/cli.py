@@ -1262,6 +1262,17 @@ QWEN38_27B_TENSORFOLD_ACTIONS = [
 ]
 
 
+@cli.command("inkling2-mini-tensorfold")
+@click.argument("action", required=False, default="help", type=click.Choice(QWEN38_27B_TENSORFOLD_ACTIONS, case_sensitive=False))
+def inkling2_mini_tensorfold_cmd(action: str):
+    """Manage Inkling 2 Mini with TensorFold on one DGX Spark."""
+    script = Path(__file__).resolve().parent.parent / "scripts" / "Inkling2-Mini-TensorFold-DSpark.sh"
+    if not script.is_file():
+        raise click.ClickException(f"Inkling 2 Mini recipe not found: {script}")
+    result = subprocess.run([str(script), action], check=False)
+    raise click.exceptions.Exit(result.returncode)
+
+
 @cli.command("qwen38-27b-tensorfold")
 @click.argument(
     "action",
