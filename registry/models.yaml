@@ -880,7 +880,7 @@ models:
     serve_backend: deepseek-v41-flash-tensorfold
     external_recipe: scripts/DeepSeek-V41-Flash-TensorFold-Dual-DSpark.sh
     upstream_repo: https://github.com/MiaAI-Lab/DeepSeek-v4.1-Flash-1017-2x-DGX-Sparks
-    upstream_revision: 31eea4608f8bb292a92e2f7a1db400e928620c78
+    upstream_revision: c7f2b85100f0a7b099c92a4e21825e30d93c9c51
     upstream_license: Apache-2.0
     model_card: https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1017-EXL3-EAQ-v1-2.9-bpw
     model_revision: 45ee5d0fd106c94a3d77f721e09cbb2f50e5a16b
@@ -894,10 +894,10 @@ models:
     tensor_parallel_size: 2
     runtime: tensorfold-native
     runtime_engine: zig
-    runtime_image: tensorfold-dsv41:exl3-tp2-3fd5edeb40cf
+    runtime_image: tensorfold-dsv41:exl3-tp2-73cf2f106ba7
     runtime_base_image: nvcr.io/nvidia/pytorch:26.07-py3@sha256:2140e699b3beaf7f96a0081fd9c9406bc3832b435cdb60dfa2d261f7d2f34a1c
     engine_repo: https://github.com/bertholomus/TensorFold.git
-    engine_revision: 629c524a0ea57512a5342abb498d1b7c25353343
+    engine_revision: fbbc97132cd004237d9887b8d3185896efaedc5c
     inputs_revision: 59402086381a42c74d53053443224eec2790b4c5
     kernel_kit_repo: https://github.com/bertholomus/deepseek-v4.1-tensorfold-tp2-2xgb10.git
     kernel_kit_revision: abe07c7d509a0199cc7fec15263be2aa52ac652f
@@ -1347,6 +1347,44 @@ models:
     speculative_draft_model: incoai/Inkling-2-Mini-DFlash2
     speculative_draft_revision: 4f9088ea66c21f2b99ed657d1941c306b03e84d2
     speculative_draft_license: Apache-2.0
+    multimodal: true
+    inputs: [text, image]
+    raw_api_url: http://127.0.0.1:8888
+    proxy_bind: 0.0.0.0:8000
+    proxy_url: http://127.0.0.1:8000
+    default_thinking: true
+    verified_on_gb10: false
+    dedicated_host: true
+
+  # MiaAI recipe v1.1; source reviewed, local GB10 inference not yet validated.
+  qwen4-35b-a3b-fp8-tensorfold-dspark:
+    hf_id: Qwen/Qwen4-35B-A3B-FP8
+    served_model_name: Qwen4-35B-FP8
+    serve_backend: qwen4-35b-fp8-tensorfold
+    external_recipe: scripts/Qwen4-35B-FP8-TensorFold-DSpark.sh
+    machine_profile: config/dspark-qwen4-35b-fp8-tensorfold.env
+    upstream_repo: https://github.com/MiaAI-Lab/Qwen4-35B-FP8-DGX-Spark
+    upstream_revision: 9d5ad0d9143afea23876a37e557eddc2b4670fc4
+    upstream_license: Apache-2.0
+    model_card: https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8
+    model_revision: 4d35041fcd017a5608bd83bb65388757919d029c
+    model_license: Apache-2.0
+    runtime: tensorfold-native
+    runtime_build_file: TensorFold/Dockerfile.source
+    runtime_source_vendored: true
+    nodes: 1
+    tensor_parallel_size: 1
+    architecture: qwen4_moe
+    quantization: fp8
+    dtype: auto
+    native_context_len: 1048576
+    max_model_len: 524288
+    max_num_seqs: 16
+    vram_gb: 128
+    kv_cache_dtype: fp8
+    speculative_method: dflash2
+    speculative_draft_model: RadixArk/Qwen4-35B-A3B-Dflash2
+    speculative_draft_revision: cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7
     multimodal: true
     inputs: [text, image]
     raw_api_url: http://127.0.0.1:8888

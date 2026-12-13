@@ -31,7 +31,7 @@ class DeepSeekV41TensorFoldRecipeTests(unittest.TestCase):
 
         self.assertEqual(
             profile["DSV41_TF_REF"],
-            "31eea4608f8bb292a92e2f7a1db400e928620c78",
+            "c7f2b85100f0a7b099c92a4e21825e30d93c9c51",
         )
         self.assertEqual(
             profile["DSV41_TF_MODEL_REVISION"],
@@ -43,7 +43,7 @@ class DeepSeekV41TensorFoldRecipeTests(unittest.TestCase):
         )
         self.assertEqual(
             profile["DSV41_TF_ENGINE_REF"],
-            "629c524a0ea57512a5342abb498d1b7c25353343",
+            "fbbc97132cd004237d9887b8d3185896efaedc5c",
         )
         self.assertEqual(
             profile["DSV41_TF_INPUTS_REF"],

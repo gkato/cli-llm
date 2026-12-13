@@ -1262,6 +1262,17 @@ QWEN38_27B_TENSORFOLD_ACTIONS = [
 ]
 
 
+@cli.command("qwen4-35b-fp8-tensorfold")
+@click.argument("action", required=False, default="help", type=click.Choice(QWEN38_27B_TENSORFOLD_ACTIONS, case_sensitive=False))
+def qwen4_35b_fp8_tensorfold_cmd(action: str):
+    """Manage Qwen4-35B-A3B FP8 with TensorFold on one DGX Spark."""
+    script = Path(__file__).resolve().parent.parent / "scripts" / "Qwen4-35B-FP8-TensorFold-DSpark.sh"
+    if not script.is_file():
+        raise click.ClickException(f"Qwen4 recipe not found: {script}")
+    result = subprocess.run([str(script), action.lower()], check=False)
+    raise click.exceptions.Exit(result.returncode)
+
+
 @cli.command("inkling2-mini-tensorfold")
 @click.argument("action", required=False, default="help", type=click.Choice(QWEN38_27B_TENSORFOLD_ACTIONS, case_sensitive=False))
 def inkling2_mini_tensorfold_cmd(action: str):
