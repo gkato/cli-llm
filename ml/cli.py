@@ -1065,10 +1065,29 @@ def deepseek_v41_flash_tensorfold_cmd(action: str):
       ml.cli deepseek-v41-flash-tensorfold start
       ml.cli deepseek-v41-flash-tensorfold smoke
     """
+    _run_deepseek_tensorfold_recipe("DeepSeek-V41-Flash-TensorFold-Dual-DSpark.sh", action)
+
+
+@cli.command("deepseek-v41-flash-1214-tensorfold")
+@click.argument(
+    "action",
+    required=False,
+    default="help",
+    type=click.Choice(
+        [action for action in DEEPSEEK_V41_TENSORFOLD_ACTIONS if action != "all"],
+        case_sensitive=False,
+    ),
+)
+def deepseek_v41_flash_1214_tensorfold_cmd(action: str):
+    """Manage the DeepSeek V4.1 Flash 1214 candidate on two linked DGX Sparks."""
+    _run_deepseek_tensorfold_recipe("DeepSeek-V41-Flash-1214-TensorFold-Dual-DSpark.sh", action)
+
+
+def _run_deepseek_tensorfold_recipe(script_name: str, action: str) -> None:
     script = (
         Path(__file__).resolve().parent.parent
         / "scripts"
-        / "DeepSeek-V41-Flash-TensorFold-Dual-DSpark.sh"
+        / script_name
     )
     if not script.is_file():
         raise click.ClickException(f"DeepSeek V4.1 TensorFold recipe not found: {script}")

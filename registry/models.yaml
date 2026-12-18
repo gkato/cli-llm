@@ -929,6 +929,52 @@ models:
     harness_coexistence: false
     cluster_profile: config/dspark-deepseek-v41-flash-tensorfold.env
 
+  deepseek-v4.1-flash-1214-exl3-tensorfold-dspark:
+    hf_id: Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw
+    served_model_name: DeepSeek-V4.1-Flash-1214
+    serve_backend: deepseek-v41-flash-1214-tensorfold
+    external_recipe: scripts/DeepSeek-V41-Flash-1214-TensorFold-Dual-DSpark.sh
+    upstream_repo: https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks
+    upstream_revision: e3571c7a4017cc47455e8a69ea9649f9c5df6448
+    model_card: https://huggingface.co/Mia-AiLab/DeepSeek-V4.1-Flash-1214-EXL3-v3-2.9bpw
+    model_revision: d6b31baf100cc5952ca854a1111f7bbf0bf7545f
+    model_license: MIT
+    engram_id: deepseek-ai/DeepSeek-V4.1-Flash-1214
+    engram_revision: 1589ebaad349c28fa53ee02584ff0b48c1728522
+    engram_shards:
+      - model-00047-of-00048.safetensors
+      - model-00048-of-00048.safetensors
+    nodes: 2
+    tensor_parallel_size: 2
+    runtime: tensorfold-native
+    runtime_engine: zig
+    engine_repo: https://github.com/ashhart/TensorFold.git
+    engine_revision: 83b5b7f186570f74066f31454b43f499d54a8628
+    runtime_base_image: nvcr.io/nvidia/pytorch:26.07-py3@sha256:2140e699b3beaf7f96a0081fd9c9406bc3832b435cdb60dfa2d261f7d2f34a1c
+    architecture: deepseek_v4_1
+    quantization: exl3
+    weight_bits: 2.92
+    weights_gib: 199
+    native_context_len: 1048576
+    max_model_len: 262144
+    max_num_seqs: 2
+    speculative_method: dspark
+    in_checkpoint_draft_blocks: true
+    multimodal: true
+    inputs:
+      - text
+      - image
+    tool_calling: true
+    default_thinking: true
+    raw_api_url: http://127.0.0.1:8888
+    proxy_bind: 0.0.0.0:8000
+    proxy_url: http://127.0.0.1:8000
+    min_available_gib: 112
+    memguard_gib: 2.5
+    dedicated_cluster: true
+    harness_coexistence: false
+    cluster_profile: config/dspark-deepseek-v41-flash-1214-tensorfold.env
+
   # Qwen3.8 Flash Next on two linked DGX Sparks (TP=2). MiaAI-Lab's SGLang
   # recipe supplies the SM121 QSA fallback kernel required by Qwen4Exp and
   # launches worker-first over the direct ConnectX-7 RoCE link. Operate it
