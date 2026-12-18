@@ -1,4 +1,5 @@
 import subprocess
+import sys
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -26,6 +27,32 @@ def profile_values() -> dict[str, str]:
 
 
 class DeepSeekV41TensorFoldRecipeTests(unittest.TestCase):
+    def test_1214_long_context_pool(self):
+        profile = ROOT / "config/dspark-deepseek-v41-flash-1214-tensorfold-1m.env"
+        settings = subprocess.check_output(
+            ["bash", "-ec", 'source "$1"; echo "$CONTEXT $PARALLEL $POOL_TOKENS"', "bash", str(profile)],
+            text=True,
+        )
+        self.assertEqual(settings.strip(), "1048576 4 1572864")
+
+    def test_1214_candidate_uses_its_own_profile_and_pins(self):
+        result = subprocess.run(
+            [sys.executable, "-m", "ml.cli", "deepseek-v41-flash-1214-tensorfold", "path"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        paths = dict(line.split("=", 1) for line in result.stdout.splitlines())
+        model = get_models()["deepseek-v4.1-flash-1214-exl3-tensorfold-dspark"]
+
+        self.assertEqual(Path(paths["PROFILE"]), ROOT / model["cluster_profile"])
+        self.assertEqual(Path(paths["RECIPE"]).parent.name, model["serve_backend"])
+        self.assertEqual(paths["UPSTREAM_REVISION"], model["upstream_revision"])
+        self.assertEqual(paths["MODEL_REVISION"], model["model_revision"])
+        self.assertEqual(model["max_model_len"], 262144)
+        self.assertEqual(model["max_num_seqs"], 2)
+
     def test_profile_pins_all_upstream_build_inputs(self):
         profile = profile_values()
 

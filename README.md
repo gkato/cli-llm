@@ -16,6 +16,7 @@ API; lightweight vision detectors use a small task-specific `/v1` API:
 | **NIM** | Docker container (TensorRT-LLM) | NVIDIA-packaged | `nim serve <alias>` |
 | **DSpark cluster** | MiaAI/Anemll vLLM on two GB10 nodes | DeepSeek V4 Flash 0731 | `dspark <action>` |
 | **DeepSeek V4.1 TensorFold** | MiaAI TensorFold native Zig TP2 on two GB10 nodes | DeepSeek V4.1 Flash 1017 EXL3 + Engram | `deepseek-v41-flash-tensorfold <action>` |
+| **DeepSeek V4.1 1214 candidate** | MiaAI TensorFold native Zig TP2 on two GB10 nodes | DeepSeek V4.1 Flash 1214 EXL3 + Engram | `deepseek-v41-flash-1214-tensorfold <action>` |
 | **Qwen Flash Next** | MiaAI SGLang TP2 on two GB10 nodes | Qwen3.8 Flash Next NVFP4 | `qwen38-flash-next <action>` |
 | **Qwen Flash Next vLLM** | Current MiaAI vLLM TP2+EP+MTP3 on two GB10 nodes | Qwen3.8 Flash Next NVFP4 | `qwen38-flash-next-vllm <action>` |
 | **GLM Flash** | Dedicated vLLM + MP TP2 on two GB10 nodes | GLM-5.3 Flash EXL3 + DFlash2 | `glm53-flash <action>` |
@@ -461,6 +462,45 @@ downloads the pinned artifacts; the serving containers remain offline. The
 adapter also generates an untracked launcher using Docker's explicit NVIDIA
 runtime for the GB10/CUDA 13 combination, without modifying the pinned upstream
 checkout. The gated abliterated overlay remains disabled.
+
+### DeepSeek V4.1 Flash 1214 TensorFold candidate (two linked DGX Sparks)
+
+The [pinned 1214 v1.4.5 recipe](https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks/tree/e3571c7a4017cc47455e8a69ea9649f9c5df6448)
+uses a 2.92-bpw EXL3 checkpoint. The
+[candidate profile](config/dspark-deepseek-v41-flash-1214-tensorfold.env)
+uses a 256K per-request ceiling and two stream slots sharing a 288K-token KV
+pool. Both profiles use the same two GPUs and API ports, so switch between them in a
+maintenance window. The 1214 recipe stages a local EXL3 directory and per-rank
+Engram files on the two NVMe drives over SSH.
+
+The [1M trial profile](config/dspark-deepseek-v41-flash-1214-tensorfold-1m.env)
+uses Mia's 1,048,576-token per-request ceiling and four slots sharing a
+1,572,864-token pool (v1.4.5). The worker rejected the older 2,097,152-token pool.
+Set `DSV41_1214_CONFIG_FILE` to its absolute path for both
+`prepare` and `start`.
+
+On the head Spark, while 1017 is serving:
+
+```bash
+python3 -m ml.cli deepseek-v41-flash-1214-tensorfold setup
+python3 -m ml.cli deepseek-v41-flash-1214-tensorfold check
+python3 -m ml.cli deepseek-v41-flash-1214-tensorfold download
+python3 -m ml.cli deepseek-v41-flash-1214-tensorfold dry-run
+```
+
+After recording 1017 benchmark results, stop 1017 before GPU asset preparation
+and validation:
+
+```bash
+python3 -m ml.cli deepseek-v41-flash-tensorfold stop
+python3 -m ml.cli deepseek-v41-flash-1214-tensorfold prepare
+python3 -m ml.cli deepseek-v41-flash-1214-tensorfold start
+python3 -m ml.cli deepseek-v41-flash-1214-tensorfold smoke
+```
+
+The authenticated API remains on port 8000. Use model ID
+`DeepSeek-V4.1-Flash-1214` for candidate requests. To roll back, stop
+`deepseek-v41-flash-1214-tensorfold` and start `deepseek-v41-flash-tensorfold`.
 
 ### Qwen3.8 27B SGLang / DSpark (one DGX Spark)
 
